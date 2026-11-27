@@ -8,6 +8,10 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	pressed.connect(_on_pressed)
 
+	var scene = get_tree().current_scene.scene_file_path
+	if scene == "res://assets/textures/Tileset/MainMap.tscn":
+		hide()
+
 func open_otherscene() -> void:
 	var player := get_tree().get_first_node_in_group("player") as Node2D
 	if player:

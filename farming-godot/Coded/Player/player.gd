@@ -14,6 +14,9 @@ var footstep_timer: float = 0.0
 
 @export var footstep_players: Array[AudioStreamPlayer2D]
 
+func hotbaritem(selection, item):
+	pass
+
 func play_footstep(sound: AudioStream) -> void:
 	for player in footstep_players:
 		if not is_instance_valid(player):
@@ -93,6 +96,8 @@ func _physics_process(delta: float) -> void:
 		"move_down"
 	)
 	
+	Globals.direction = direction
+	
 	var currentspeed := speed
 	
 	if Input.is_action_pressed("run"):
@@ -103,7 +108,7 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	
-	$AnimatedSprite2D.update_animation(
+	$PlayerAnimation.update_animation(
 		direction,
 		Input.is_action_pressed("run")
 	)
@@ -120,3 +125,4 @@ func _physics_process(delta: float) -> void:
 				footstep_timer = 0.6
 	else:
 		footstep_timer = 0.0
+	
