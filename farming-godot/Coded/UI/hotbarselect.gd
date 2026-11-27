@@ -10,6 +10,7 @@ func _ready() -> void:
 	selection = 7
 	await get_tree().process_frame
 	selectpos = position
+	saveid(selection)
 	 # Later on i will make this reference the json
 	
 
@@ -38,6 +39,7 @@ func scrolldown(nextpos):
 func scrollup(nextpos):
 	smooth_transition(nextpos, 0.2)
 	selection = selection - 1
+	saveid(selection)
 	selectpos = nextpos
 
 

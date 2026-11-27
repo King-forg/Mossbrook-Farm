@@ -513,7 +513,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_r0dor")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"sword-backward",
 "speed": 10.0
 }, {
@@ -548,7 +548,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_rp5vo")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"sword-forward",
 "speed": 10.0
 }, {
@@ -583,7 +583,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4umjc")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"sword-right",
 "speed": 10.0
 }, {
