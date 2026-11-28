@@ -4,7 +4,7 @@ const MUSIC_VOLUME_DB := -20.0
 const MUTED_VOLUME_DB := -80.0
 const FADE_DURATION := 0.5
 
-@export var music: AudioStreamPlayer 
+var music: AudioStreamPlayer 
 @onready var music_on: NinePatchRect = $"InGameMenu/MainInGameMenu/VBoxContainer/Light2/HBoxContainer/MarginContainer/Musicon"
 @onready var music_off: NinePatchRect = $"InGameMenu/MainInGameMenu/VBoxContainer/Light2/HBoxContainer/MarginContainer/MusicOFF"
 
@@ -15,6 +15,9 @@ var fade_tween: Tween
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	music = get_tree().get_first_node_in_group("music") as AudioStreamPlayer
+	if music == null:
+		push_warning("No node in group 'music' is found")
 	pressed.connect(_on_pressed) 
 	if music_on: music_on.show()
 	if music_off: music_off.hide()
