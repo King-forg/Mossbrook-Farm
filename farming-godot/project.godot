@@ -23,7 +23,7 @@ config/icon="res://assets/icon.svg"
 
 Globals="*uid://civmsotnf8aja"
 GameState="*res://GameState.gd"
-Audio="*uid://dg2e0ht28072i"
+AudioManager="*uid://dg2e0ht28072i"
 
 [debug]
 
