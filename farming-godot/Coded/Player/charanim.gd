@@ -9,8 +9,17 @@ func _ready() -> void:
 	Globals.itemsanim = false
 
 
+const itemanims := {
+	"iron_sword": "sword",
+	"iron_axe": "axe",
+	"iron_pickaxe": "pickaxe",
+	"iron_shovel": "shovel",
+	"iron_sickle": "sickle",
+	"iron_staff": "staff"
+}
+
 func item_animation(direction: Vector2, itemid: String) -> void:
-	if not itemid.ends_with("_sword"):
+	if not itemanims.has(itemid):
 		return
 
 	Globals.itemsanim = true
@@ -29,8 +38,20 @@ func item_animation(direction: Vector2, itemid: String) -> void:
 	
 	var animation_name : String
 	
-	if itemid == "wooden_sword":
+	if itemid == "iron_sword":
 		animation_name = "sword-" + last_direction
+	elif itemid == "iron_axe":
+		animation_name = "axe-" + last_direction
+	elif itemid == "iron_pickaxe":
+		animation_name = "pickaxe-" + last_direction
+	elif itemid == "iron_sickle":
+		animation_name = "sickle-" + last_direction
+	elif itemid == "iron_staff":
+		animation_name = "staff-" + last_direction
+	elif itemid == "iron_shovel":
+		animation_name = "shovel-" + last_direction
+		
+		
 	if not sprite_frames.has_animation(animation_name):
 		Globals.itemsanim = false
 		return
@@ -39,7 +60,8 @@ func item_animation(direction: Vector2, itemid: String) -> void:
 
 
 func _on_animation_finished() -> void:
-	if animation.begins_with("sword-"):
+	var prefix := String(animation).get_slice("-", 0)
+	if itemanims.values().has(prefix):
 		Globals.itemsanim = false
 
 

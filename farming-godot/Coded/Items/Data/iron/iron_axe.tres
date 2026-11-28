@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cqdeg7nmqwvjv"]
+
+[ext_resource type="Texture2D" uid="uid://c1ok1bc7vsstm" path="res://Farm RPG/Icons/RPG icons/Weapons and Armor/3. Iron/Axe.png" id="1_xvp5c"]
+[ext_resource type="Script" uid="uid://ditu7gkwd5jex" path="res://Coded/Items/Scripts/itemdata.gd" id="2_frf05"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cords"]
+atlas = ExtResource("1_xvp5c")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q5i1d"]
+atlas = ExtResource("1_xvp5c")
+region = Rect2(16, 0, 16, 16)
+
+[resource]
+script = ExtResource("2_frf05")
+item_id = "iron_axe"
+item_name = "Iron Axe"
+description = "I ron this world so I ron this tree"
+icon = SubResource("AtlasTexture_cords")
+selected_icon = SubResource("AtlasTexture_q5i1d")
+max_stack = 1
+metadata/_custom_type_script = "uid://ditu7gkwd5jex"

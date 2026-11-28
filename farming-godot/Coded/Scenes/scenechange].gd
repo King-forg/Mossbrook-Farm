@@ -7,7 +7,7 @@ var loading := false
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	pressed.connect(_on_pressed)
-
+	
 	var scene = get_tree().current_scene.scene_file_path
 	if scene == "res://assets/textures/Tileset/MainMap.tscn":
 		hide()

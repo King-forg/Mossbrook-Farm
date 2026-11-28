@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://doqmwpa2uviac"]
+
+[ext_resource type="Texture2D" uid="uid://dct7exuvgmesh" path="res://Farm RPG/Icons/RPG icons/Weapons and Armor/3. Iron/Shovel.png" id="1_50gu1"]
+[ext_resource type="Script" uid="uid://ditu7gkwd5jex" path="res://Coded/Items/Scripts/itemdata.gd" id="2_xsuvq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g6env"]
+atlas = ExtResource("1_50gu1")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bgy67"]
+atlas = ExtResource("1_50gu1")
+region = Rect2(16, 0, 16, 16)
+
+[resource]
+script = ExtResource("2_xsuvq")
+item_id = "iron_shovel"
+item_name = "Iron Shovel"
+description = "Splits the earth apart like butter"
+icon = SubResource("AtlasTexture_g6env")
+selected_icon = SubResource("AtlasTexture_bgy67")
+max_stack = 1
+metadata/_custom_type_script = "uid://ditu7gkwd5jex"

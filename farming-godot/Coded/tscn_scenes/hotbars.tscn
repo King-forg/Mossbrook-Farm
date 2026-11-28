@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://5sicwr07p870" path="res://Coded/tscn_scenes/click_item.gd" id="4_8vxso"]
 [ext_resource type="Script" uid="uid://b0bme6hh4ub4w" path="res://Coded/UI/hotbarselect.gd" id="4_lueaw"]
 [ext_resource type="Script" uid="uid://dv7qdypbv7hk6" path="res://Coded/Items/Scripts/Inventoryslot.gd" id="5_dt88p"]
-[ext_resource type="Resource" uid="uid://bshlh5xnpaujr" path="res://Coded/Items/Data/wooden/wooden_sword.tres" id="6_dt88p"]
+[ext_resource type="Resource" uid="uid://bshlh5xnpaujr" path="res://Coded/Items/Data/iron/iron_sword.tres" id="6_dt88p"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lueaw"]
 load_path = "res://.godot/imported/Bars.png-1e6a1e09f64ea31899e4ce8c5a558107.ctex"
@@ -23,6 +23,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_gbhsc")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=885625590]
@@ -37,6 +38,7 @@ offset_right = -10.0
 offset_bottom = -10.0
 grow_horizontal = 2
 grow_vertical = 0
+mouse_filter = 2
 
 [node name="Health" type="MarginContainer" parent="MarginContainer" unique_id=220085877]
 custom_minimum_size = Vector2(25, 105)
@@ -215,6 +217,7 @@ texture = ExtResource("1_foms5")
 region_rect = Rect2(6, 153, 165, 28)
 
 [node name="Inventory" type="HBoxContainer" parent="Inner Hotbar/NinePatchRect" unique_id=1062721497]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -265,7 +268,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 expand_mode = 1
-stretch_mode = 3
 
 [node name="Itemname" type="Label" parent="Inner Hotbar/NinePatchRect/Inventory/Slot" unique_id=1555562370]
 visible = false
@@ -318,7 +320,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 expand_mode = 1
-stretch_mode = 3
 
 [node name="Itemname" type="Label" parent="Inner Hotbar/NinePatchRect/Inventory/Slot2" unique_id=1006723615]
 visible = false
@@ -371,7 +372,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 expand_mode = 1
-stretch_mode = 3
 
 [node name="Itemname" type="Label" parent="Inner Hotbar/NinePatchRect/Inventory/Slot3" unique_id=381142859]
 visible = false
@@ -424,7 +424,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 expand_mode = 1
-stretch_mode = 3
 
 [node name="Itemname" type="Label" parent="Inner Hotbar/NinePatchRect/Inventory/Slot4" unique_id=780366288]
 visible = false
@@ -477,7 +476,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 expand_mode = 1
-stretch_mode = 3
 
 [node name="Itemname" type="Label" parent="Inner Hotbar/NinePatchRect/Inventory/Slot5" unique_id=986967542]
 visible = false
@@ -530,7 +528,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 expand_mode = 1
-stretch_mode = 3
 
 [node name="Itemname" type="Label" parent="Inner Hotbar/NinePatchRect/Inventory/Slot6" unique_id=239140631]
 visible = false
@@ -583,7 +580,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 expand_mode = 1
-stretch_mode = 3
 
 [node name="Itemname" type="Label" parent="Inner Hotbar/NinePatchRect/Inventory/Slot7" unique_id=2019000860]
 visible = false
