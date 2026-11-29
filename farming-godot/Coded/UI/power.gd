@@ -1,6 +1,6 @@
 extends Button
 
-@onready var clicksound: AudioStreamPlayer = $"../../ClickSound"
+@onready var clicksound: AudioStreamPlayer = %ClickSound
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -8,5 +8,5 @@ func _ready() -> void:
 
 func _on_pressed() -> void:
 	clicksound.play()
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(0.3).timeout
 	get_tree().quit()

@@ -160,6 +160,7 @@ flat = true
 script = ExtResource("5_27c8x")
 
 [node name="ClickSound" type="AudioStreamPlayer" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light2/HBoxContainer" unique_id=628323628]
+unique_name_in_owner = true
 stream = ExtResource("4_0mc3e")
 mix_target = 1
 

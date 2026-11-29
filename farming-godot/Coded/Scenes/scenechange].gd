@@ -31,8 +31,12 @@ func open_otherscene() -> void:
 func _on_pressed() -> void:
 	if loading:
 		return
-
+		
 	var scene := get_tree().current_scene.scene_file_path
+	
+	if scene != DEBUG_MAP or scene != MAIN_MAP:
+		scene = DEBUG_MAP
+	
 	if scene == DEBUG_MAP:
 		_load_scene(MAIN_MAP)
 	else:
