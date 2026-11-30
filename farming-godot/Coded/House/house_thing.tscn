@@ -6,6 +6,7 @@
 [ext_resource type="FontFile" uid="uid://bc8jvptmnefro" path="res://assets/PixelatedEleganceRegular-ovawB.ttf" id="4_awbb4"]
 [ext_resource type="Texture2D" uid="uid://bao8eq00usgjk" path="res://Farm RPG/Objects/Exterior/Houses/Tiny House.png" id="5_rim8a"]
 [ext_resource type="Script" uid="uid://c75ajgmyr3itl" path="res://Coded/House/change_walls.gd" id="6_rim8a"]
+[ext_resource type="Texture2D" uid="uid://bja0fxyq2q5c5" path="res://Farm RPG/UI/button.png" id="7_xksjk"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7vnwo"]
 atlas = ExtResource("1_jmgom")
@@ -793,6 +794,10 @@ region = Rect2(384, 254, 48, 49)
 atlas = ExtResource("5_rim8a")
 region = Rect2(432, 254, 48, 49)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_3om3c"]
+atlas = ExtResource("7_xksjk")
+region = Rect2(400, 256, 16, 16)
+
 [node name="House Thing" type="Control" unique_id=1189975252]
 texture_filter = 1
 layout_mode = 3
@@ -1142,5 +1147,11 @@ popup/item_0/text = "Stairs 1"
 popup/item_0/id = 0
 popup/item_1/text = "Stairs 2"
 popup/item_1/id = 1
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="." unique_id=155196714]
+position = Vector2(1014, 77)
+scale = Vector2(4, 4)
+texture_normal = SubResource("AtlasTexture_3om3c")
+action = "close_menu"
 
 [connection signal="item_selected" from="Centre/Center2/Center3/Right/MarginContainer/HBoxContainer/Left/OptionButton" to="Centre/Center2/Center3/Right/MarginContainer/HBoxContainer/Left/OptionButton" method="_on_item_selected"]

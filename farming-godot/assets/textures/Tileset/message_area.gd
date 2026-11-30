@@ -1,12 +1,15 @@
 extends Area2D
 
 @export var message_label: Label
+@export var interact: TouchScreenButton
 @export var house_scene: String = "res://Coded/House/house_thing.tscn"
 
 var player_inside: bool = false
 
 func _ready() -> void:
 	print("MessageArea ready in scene: ", get_tree().current_scene.scene_file_path)
+	message_label.visible = false
+	interact.hide()
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	find_message_label()
@@ -50,9 +53,13 @@ func _on_body_entered(body: Node2D) -> void:
 		player_inside = true
 		if message_label != null:
 			message_label.visible = true
+		if interact != null:
+			interact.show()
 
 func _on_body_exited(body: Node2D) -> void:
 	if body.name == "Player":
 		player_inside = false
 		if message_label != null:
 			message_label.visible = false
+		if interact != null:
+			interact.hide()

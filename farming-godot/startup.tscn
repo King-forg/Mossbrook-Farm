@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://dqts38nitayxe"]
+
+[ext_resource type="Script" uid="uid://1sq4ujh7koxw" path="res://startup.gd" id="1_ltcgh"]
+[ext_resource type="FontFile" uid="uid://bc8jvptmnefro" path="res://assets/PixelatedEleganceRegular-ovawB.ttf" id="2_u6427"]
+[ext_resource type="Script" uid="uid://dkulsk2obkhpa" path="res://skipstartup.gd" id="3_u6427"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_3om3c"]
+font = ExtResource("2_u6427")
+font_size = 32
+
+[node name="Control" type="Control" unique_id=343152827]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=6263620]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.11130001, 0.14, 0.098, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1329762100]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -161.0
+offset_top = -16.5
+offset_right = 161.0
+offset_bottom = 16.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Please play in landscape mode
+for the best experience"
+label_settings = SubResource("LabelSettings_3om3c")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("1_ltcgh")
+
+[node name="Button" type="Button" parent="." unique_id=1352080029]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+script = ExtResource("3_u6427")
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

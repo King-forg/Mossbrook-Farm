@@ -40,6 +40,7 @@
 [ext_resource type="AudioStream" uid="uid://ce1408q8rq0g4" path="res://assets/music/wood_footstep3.mp3" id="32_novub"]
 [ext_resource type="AudioStream" uid="uid://dc6atqrqucnyh" path="res://assets/music/wood_footstep.mp3" id="33_644oa"]
 [ext_resource type="PackedScene" uid="uid://uasnxo0dbkyu" path="res://entity/red_fox.tscn" id="37_1vs4o"]
+[ext_resource type="Texture2D" uid="uid://bja0fxyq2q5c5" path="res://Farm RPG/UI/button.png" id="38_1vs4o"]
 [ext_resource type="PackedScene" uid="uid://dcx3lbuqtjscs" path="res://Coded/tscn_scenes/hotbars.tscn" id="40_fg5l2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nqi14"]
@@ -185,6 +186,10 @@ sources/5 = SubResource("TileSetAtlasSource_vt2gq")
 
 [sub_resource type="LabelSettings" id="LabelSettings_nqi14"]
 font = ExtResource("18_3yirg")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3om3c"]
+atlas = ExtResource("38_1vs4o")
+region = Rect2(528, 256, 16, 16)
 
 [node name="World2" type="Node2D" unique_id=647275304]
 
@@ -863,8 +868,11 @@ zoom = Vector2(2, 2)
 tile_map_data = PackedByteArray("AAD1/xkAKwAAAAEAAAA=")
 tile_set = ExtResource("18_jtxqw")
 
-[node name="MessageArea" type="Area2D" parent="Sprites (Y-Sorted)/Player House/Interactive Sign" unique_id=2059019201]
+[node name="MessageArea" type="Area2D" parent="Sprites (Y-Sorted)/Player House/Interactive Sign" unique_id=2059019201 node_paths=PackedStringArray("message_label", "interact")]
 script = ExtResource("20_dla1f")
+message_label = NodePath("../../../../CanvasLayer/BottomPrompt/Label")
+interact = NodePath("../../../../CanvasLayer/BottomPrompt/Interact")
+house_scene = null
 
 [node name="Area" type="CollisionShape2D" parent="Sprites (Y-Sorted)/Player House/Interactive Sign/MessageArea" unique_id=1204104932]
 position = Vector2(-168, 416)
@@ -1007,11 +1015,17 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="Label" type="Label" parent="CanvasLayer/BottomPrompt" unique_id=1243699285 groups=["bottom_prompt"]]
-visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Press E to customise house"
 label_settings = SubResource("LabelSettings_nqi14")
+
+[node name="Interact" type="TouchScreenButton" parent="CanvasLayer/BottomPrompt" unique_id=1584474173]
+position = Vector2(-70, -15)
+scale = Vector2(4, 4)
+texture_normal = SubResource("AtlasTexture_3om3c")
+action = "interact"
+visibility_mode = 1
 
 [node name="Main" parent="CanvasLayer" unique_id=827415956 instance=ExtResource("40_fg5l2")]
 custom_minimum_size = Vector2(640, 360)

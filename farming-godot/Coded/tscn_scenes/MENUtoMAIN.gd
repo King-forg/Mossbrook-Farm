@@ -26,6 +26,10 @@ func _on_pressed() -> void:
 	if loading:
 		return
 		
+	var tween := create_tween()	
+	tween.tween_property(owner, "modulate:a", 1.0, 4)
+	%Music.fadeout(4, -100, 0, false)
+	
 	var scene := get_tree().current_scene.scene_file_path
 	
 	if scene != DEBUG_MAP or scene != MAIN_MAP:
