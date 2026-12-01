@@ -21,7 +21,7 @@ Schedule:
  | Week 1 | Port it over and create some basic functions   | Complete |
  | Week 2 | Create custom house and sfx with a new map     | Complete |
  | Week 3 | Create a fully functioning hotbar and main menu| Complete |
- | Week 4 | WIP                                            | WIP      |
+ | Week 4 | Mobile Support                                            | WIP      |
 
 
 You currently spawn in the debug world. If you press F for menu, and click the person icon, it will take you to the main map where the majority of the new features will be in.
