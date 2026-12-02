@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bao8eq00usgjk" path="res://Farm RPG/Objects/Exterior/Houses/Tiny House.png" id="5_rim8a"]
 [ext_resource type="Script" uid="uid://c75ajgmyr3itl" path="res://Coded/House/change_walls.gd" id="6_rim8a"]
 [ext_resource type="Texture2D" uid="uid://bja0fxyq2q5c5" path="res://Farm RPG/UI/button.png" id="7_xksjk"]
+[ext_resource type="Script" uid="uid://74noxnxednry" path="res://Coded/tscn_scenes/mobile_controls_view.gd" id="8_f2swp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7vnwo"]
 atlas = ExtResource("1_jmgom")
@@ -1153,5 +1154,6 @@ position = Vector2(1014, 77)
 scale = Vector2(4, 4)
 texture_normal = SubResource("AtlasTexture_3om3c")
 action = "close_menu"
+script = ExtResource("8_f2swp")
 
 [connection signal="item_selected" from="Centre/Center2/Center3/Right/MarginContainer/HBoxContainer/Left/OptionButton" to="Centre/Center2/Center3/Right/MarginContainer/HBoxContainer/Left/OptionButton" method="_on_item_selected"]

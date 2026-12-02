@@ -24,8 +24,9 @@ func set_muted(muted: bool):
 
 func is_main_menu() -> bool:
 	var scene = get_tree().current_scene
-	return scene != null and scene.scene_file_path == "res://Coded/tscn_scenes/main_menu.tscn"
+	return scene != null and (scene.scene_file_path == "res://Coded/tscn_scenes/main_menu.tscn" or scene.scene_file_path == "res://startup.tscn")
 	
+		
 func start_music():
 	if loop_running:
 		return

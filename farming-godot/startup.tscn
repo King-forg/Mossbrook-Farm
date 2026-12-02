@@ -3,10 +3,27 @@
 [ext_resource type="Script" uid="uid://1sq4ujh7koxw" path="res://startup.gd" id="1_ltcgh"]
 [ext_resource type="FontFile" uid="uid://bc8jvptmnefro" path="res://assets/PixelatedEleganceRegular-ovawB.ttf" id="2_u6427"]
 [ext_resource type="Script" uid="uid://dkulsk2obkhpa" path="res://skipstartup.gd" id="3_u6427"]
+[ext_resource type="Texture2D" uid="uid://bja0fxyq2q5c5" path="res://Farm RPG/UI/button.png" id="4_ob02o"]
+[ext_resource type="Script" uid="uid://bygit4yqx8c7c" path="res://Mobile.gd" id="5_d7xot"]
+[ext_resource type="Texture2D" uid="uid://bhwpquq551imo" path="res://Farm RPG/UI/HUD.png" id="6_1yj0u"]
+[ext_resource type="AudioStream" uid="uid://dwarae2p51f6" path="res://assets/music/click.mp3" id="7_d7xot"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_3om3c"]
 font = ExtResource("2_u6427")
 font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_iuunu"]
+font = ExtResource("2_u6427")
+font_size = 32
+font_color = Color(0.12156863, 0.12156863, 0.21960784, 1)
+outline_size = 2
+outline_color = Color(0.05490196, 0.05490196, 0.11372549, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_nqi14"]
+line_spacing = 0.0
+font = ExtResource("2_u6427")
+font_size = 26
+font_color = Color(0.12156863, 0.12156863, 0.21960784, 1)
 
 [node name="Control" type="Control" unique_id=343152827]
 layout_mode = 3
@@ -55,4 +72,399 @@ grow_vertical = 2
 flat = true
 script = ExtResource("3_u6427")
 
+[node name="Controls" type="MarginContainer" parent="." unique_id=1100584685]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(600, 400)
+custom_maximum_size = Vector2(600, 400)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Square" type="MarginContainer" parent="Controls" unique_id=1198705592]
+custom_minimum_size = Vector2(600, 600)
+custom_maximum_size = Vector2(600, 600)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="R" type="NinePatchRect" parent="Controls/Square" unique_id=2066970903]
+z_index = 2
+custom_minimum_size = Vector2(19, 562)
+custom_maximum_size = Vector2(19, 562)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+texture = ExtResource("4_ob02o")
+region_rect = Rect2(93, 34, 3, 3)
+
+[node name="L" type="NinePatchRect" parent="Controls/Square" unique_id=1460832748]
+z_index = 2
+custom_minimum_size = Vector2(19, 562)
+custom_maximum_size = Vector2(19, 562)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("4_ob02o")
+region_rect = Rect2(48, 36, 3, 3)
+
+[node name="M" type="NinePatchRect" parent="Controls/Square" unique_id=361368413]
+z_index = 1
+custom_minimum_size = Vector2(562, 570)
+custom_maximum_size = Vector2(579, 570)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("4_ob02o")
+region_rect = Rect2(78, 39, 3, 3)
+
+[node name="TR" type="NinePatchRect" parent="Controls/Square" unique_id=67707341]
+z_index = 2
+custom_minimum_size = Vector2(19, 19)
+custom_maximum_size = Vector2(19, 19)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+texture = ExtResource("4_ob02o")
+region_rect = Rect2(93, 16, 3, 3)
+
+[node name="TL" type="NinePatchRect" parent="Controls/Square" unique_id=442490775]
+z_index = 2
+custom_minimum_size = Vector2(19, 19)
+custom_maximum_size = Vector2(19, 19)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture = ExtResource("4_ob02o")
+region_rect = Rect2(48, 16, 3, 3)
+
+[node name="BL" type="NinePatchRect" parent="Controls/Square" unique_id=755551817]
+z_index = 2
+custom_minimum_size = Vector2(19, 38)
+custom_maximum_size = Vector2(19, 38)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+texture = ExtResource("4_ob02o")
+region_rect = Rect2(48, 58, 3, 6)
+
+[node name="BR" type="NinePatchRect" parent="Controls/Square" unique_id=1436974896]
+z_index = 2
+custom_minimum_size = Vector2(19, 38)
+custom_maximum_size = Vector2(19, 38)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+texture = ExtResource("4_ob02o")
+region_rect = Rect2(93, 58, 3, 6)
+
+[node name="B" type="NinePatchRect" parent="Controls/Square" unique_id=1591804365]
+z_index = 2
+custom_minimum_size = Vector2(562, 38)
+custom_maximum_size = Vector2(562, 38)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+texture = ExtResource("4_ob02o")
+region_rect = Rect2(75, 58, 3, 6)
+
+[node name="T" type="NinePatchRect" parent="Controls/Square" unique_id=2023701608]
+z_index = 2
+custom_minimum_size = Vector2(562, 19)
+custom_maximum_size = Vector2(562, 19)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+texture = ExtResource("4_ob02o")
+region_rect = Rect2(78, 16, 3, 3)
+
+[node name="ButtonArea" type="MarginContainer" parent="Controls" unique_id=1753822022]
+z_index = 5
+custom_minimum_size = Vector2(500, 500)
+custom_maximum_size = Vector2(500, 500)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Controls/ButtonArea" unique_id=1923215246]
+z_index = 5
+layout_mode = 2
+size_flags_vertical = 4
+script = ExtResource("5_d7xot")
+
+[node name="Mobile" type="MarginContainer" parent="Controls/ButtonArea/VBoxContainer" unique_id=1155529894]
+z_index = 5
+custom_minimum_size = Vector2(0, 150)
+custom_maximum_size = Vector2(-1, 150)
+layout_mode = 2
+
+[node name="R" type="NinePatchRect" parent="Controls/ButtonArea/VBoxContainer/Mobile" unique_id=1750829056]
+z_index = 5
+custom_minimum_size = Vector2(19, 112)
+custom_maximum_size = Vector2(19, 112)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+texture = ExtResource("4_ob02o")
+region_rect = Rect2(93, 30, 3, 3)
+
+[node name="L" type="NinePatchRect" parent="Controls/ButtonArea/VBoxContainer/Mobile" unique_id=68580607]
+z_index = 5
+custom_minimum_size = Vector2(19, 112)
+custom_maximum_size = Vector2(19, 112)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("4_ob02o")
+region_rect = Rect2(48, 30, 3, 3)
+
+[node name="M" type="NinePatchRect" parent="Controls/ButtonArea/VBoxContainer/Mobile" unique_id=1807554741]
+z_index = 5
+custom_minimum_size = Vector2(462, 476)
+custom_maximum_size = Vector2(462, 476)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("4_ob02o")
+region_rect = Rect2(80, 30, 3, 3)
+
+[node name="TR" type="NinePatchRect" parent="Controls/ButtonArea/VBoxContainer/Mobile" unique_id=804069096]
+z_index = 5
+custom_minimum_size = Vector2(19, 19)
+custom_maximum_size = Vector2(19, 19)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+texture = ExtResource("4_ob02o")
+region_rect = Rect2(93, 16, 3, 3)
+
+[node name="TL" type="NinePatchRect" parent="Controls/ButtonArea/VBoxContainer/Mobile" unique_id=374613460]
+z_index = 5
+custom_minimum_size = Vector2(19, 19)
+custom_maximum_size = Vector2(19, 19)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture = ExtResource("4_ob02o")
+region_rect = Rect2(48, 16, 3, 3)
+
+[node name="BL" type="NinePatchRect" parent="Controls/ButtonArea/VBoxContainer/Mobile" unique_id=697133231]
+z_index = 5
+custom_minimum_size = Vector2(19, 38)
+custom_maximum_size = Vector2(19, 38)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+texture = ExtResource("4_ob02o")
+region_rect = Rect2(48, 58, 3, 6)
+
+[node name="BR" type="NinePatchRect" parent="Controls/ButtonArea/VBoxContainer/Mobile" unique_id=681539025]
+z_index = 5
+custom_minimum_size = Vector2(19, 38)
+custom_maximum_size = Vector2(19, 38)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+texture = ExtResource("4_ob02o")
+region_rect = Rect2(93, 58, 3, 6)
+
+[node name="B" type="NinePatchRect" parent="Controls/ButtonArea/VBoxContainer/Mobile" unique_id=697165649]
+z_index = 5
+custom_minimum_size = Vector2(462, 38)
+custom_maximum_size = Vector2(462, 38)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+texture = ExtResource("4_ob02o")
+region_rect = Rect2(89, 58, 3, 6)
+
+[node name="T" type="NinePatchRect" parent="Controls/ButtonArea/VBoxContainer/Mobile" unique_id=192119571]
+z_index = 5
+custom_minimum_size = Vector2(462, 19)
+custom_maximum_size = Vector2(462, 19)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+texture = ExtResource("4_ob02o")
+region_rect = Rect2(83, 16, 3, 3)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Controls/ButtonArea/VBoxContainer/Mobile" unique_id=191629276]
+z_index = 5
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Controls/ButtonArea/VBoxContainer/Mobile/HBoxContainer" unique_id=1936751769]
+z_index = 5
+layout_mode = 2
+size_flags_horizontal = 4
+text = "         Touch         "
+label_settings = SubResource("LabelSettings_iuunu")
+horizontal_alignment = 1
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Controls/ButtonArea/VBoxContainer/Mobile/HBoxContainer" unique_id=1044444454]
+z_index = 5
+custom_minimum_size = Vector2(80, 80)
+custom_maximum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("6_1yj0u")
+region_rect = Rect2(34, 65, 14, 14)
+
+[node name="Button" type="Button" parent="Controls/ButtonArea/VBoxContainer/Mobile" unique_id=553335469]
+z_index = 5
+layout_mode = 2
+toggle_mode = true
+flat = true
+
+[node name="Keyboard" type="MarginContainer" parent="Controls/ButtonArea/VBoxContainer" unique_id=990985571]
+z_index = 5
+custom_minimum_size = Vector2(0, 150)
+custom_maximum_size = Vector2(-1, 150)
+layout_mode = 2
+
+[node name="R" type="NinePatchRect" parent="Controls/ButtonArea/VBoxContainer/Keyboard" unique_id=596205641]
+z_index = 5
+custom_minimum_size = Vector2(19, 112)
+custom_maximum_size = Vector2(19, 112)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+texture = ExtResource("4_ob02o")
+region_rect = Rect2(93, 30, 3, 3)
+
+[node name="L" type="NinePatchRect" parent="Controls/ButtonArea/VBoxContainer/Keyboard" unique_id=519560714]
+z_index = 5
+custom_minimum_size = Vector2(19, 112)
+custom_maximum_size = Vector2(19, 112)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("4_ob02o")
+region_rect = Rect2(48, 30, 3, 3)
+
+[node name="M" type="NinePatchRect" parent="Controls/ButtonArea/VBoxContainer/Keyboard" unique_id=1864658518]
+z_index = 5
+custom_minimum_size = Vector2(462, 476)
+custom_maximum_size = Vector2(462, 476)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("4_ob02o")
+region_rect = Rect2(80, 30, 3, 3)
+
+[node name="TR" type="NinePatchRect" parent="Controls/ButtonArea/VBoxContainer/Keyboard" unique_id=1201479581]
+z_index = 5
+custom_minimum_size = Vector2(19, 19)
+custom_maximum_size = Vector2(19, 19)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+texture = ExtResource("4_ob02o")
+region_rect = Rect2(93, 16, 3, 3)
+
+[node name="TL" type="NinePatchRect" parent="Controls/ButtonArea/VBoxContainer/Keyboard" unique_id=201133364]
+z_index = 5
+custom_minimum_size = Vector2(19, 19)
+custom_maximum_size = Vector2(19, 19)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture = ExtResource("4_ob02o")
+region_rect = Rect2(48, 16, 3, 3)
+
+[node name="BL" type="NinePatchRect" parent="Controls/ButtonArea/VBoxContainer/Keyboard" unique_id=1912041783]
+z_index = 5
+custom_minimum_size = Vector2(19, 38)
+custom_maximum_size = Vector2(19, 38)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+texture = ExtResource("4_ob02o")
+region_rect = Rect2(48, 58, 3, 6)
+
+[node name="BR" type="NinePatchRect" parent="Controls/ButtonArea/VBoxContainer/Keyboard" unique_id=2128153756]
+z_index = 5
+custom_minimum_size = Vector2(19, 38)
+custom_maximum_size = Vector2(19, 38)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+texture = ExtResource("4_ob02o")
+region_rect = Rect2(93, 58, 3, 6)
+
+[node name="B" type="NinePatchRect" parent="Controls/ButtonArea/VBoxContainer/Keyboard" unique_id=858991879]
+z_index = 5
+custom_minimum_size = Vector2(462, 38)
+custom_maximum_size = Vector2(462, 38)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+texture = ExtResource("4_ob02o")
+region_rect = Rect2(89, 58, 3, 6)
+
+[node name="T" type="NinePatchRect" parent="Controls/ButtonArea/VBoxContainer/Keyboard" unique_id=182072124]
+z_index = 5
+custom_minimum_size = Vector2(462, 19)
+custom_maximum_size = Vector2(462, 19)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+texture = ExtResource("4_ob02o")
+region_rect = Rect2(83, 16, 3, 3)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Controls/ButtonArea/VBoxContainer/Keyboard" unique_id=102052294]
+z_index = 5
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Controls/ButtonArea/VBoxContainer/Keyboard/HBoxContainer" unique_id=864702657]
+z_index = 5
+layout_mode = 2
+size_flags_horizontal = 4
+text = "       Keyboard      "
+label_settings = SubResource("LabelSettings_iuunu")
+horizontal_alignment = 1
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Controls/ButtonArea/VBoxContainer/Keyboard/HBoxContainer" unique_id=318912827]
+z_index = 5
+custom_minimum_size = Vector2(80, 80)
+custom_maximum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("6_1yj0u")
+region_rect = Rect2(65, 18, 14, 14)
+
+[node name="Button" type="Button" parent="Controls/ButtonArea/VBoxContainer/Keyboard" unique_id=720828079]
+z_index = 5
+layout_mode = 2
+toggle_mode = true
+flat = true
+
+[node name="Countdown" type="Label" parent="Controls/ButtonArea" unique_id=1167521846]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
+size_flags_stretch_ratio = 1.9
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 18)
+text = "5.0
+"
+label_settings = SubResource("LabelSettings_nqi14")
+horizontal_alignment = 1
+
+[node name="click" type="AudioStreamPlayer" parent="." unique_id=666454630]
+unique_name_in_owner = true
+stream = ExtResource("7_d7xot")
+
 [connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
+[connection signal="toggled" from="Controls/ButtonArea/VBoxContainer/Mobile/Button" to="Controls/ButtonArea/VBoxContainer" method="_on_mobile_pressed"]
+[connection signal="toggled" from="Controls/ButtonArea/VBoxContainer/Keyboard/Button" to="Controls/ButtonArea/VBoxContainer" method="_on_keyboard_pressed"]

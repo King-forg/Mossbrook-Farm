@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://b0bme6hh4ub4w" path="res://Coded/UI/hotbarselect.gd" id="4_lueaw"]
 [ext_resource type="Script" uid="uid://dv7qdypbv7hk6" path="res://Coded/Items/Scripts/Inventoryslot.gd" id="5_dt88p"]
 [ext_resource type="Resource" uid="uid://bshlh5xnpaujr" path="res://Coded/Items/Data/iron/iron_sword.tres" id="6_dt88p"]
+[ext_resource type="Script" uid="uid://74noxnxednry" path="res://Coded/tscn_scenes/mobile_controls_view.gd" id="9_5xvak"]
 [ext_resource type="Texture2D" uid="uid://bja0fxyq2q5c5" path="res://Farm RPG/UI/button.png" id="9_sboau"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lueaw"]
@@ -36,6 +37,10 @@ region = Rect2(608, 256, 16, 16)
 [sub_resource type="AtlasTexture" id="AtlasTexture_uh6pt"]
 atlas = ExtResource("9_sboau")
 region = Rect2(432, 256, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_raa88"]
+atlas = ExtResource("9_sboau")
+region = Rect2(352, 256, 16, 16)
 
 [node name="Main" type="Control" unique_id=827415956]
 layout_mode = 3
@@ -656,46 +661,62 @@ offset_bottom = 23.0
 [node name="Node2D" type="Node2D" parent="MobileControls" unique_id=1566728482]
 
 [node name="TouchScreenButton" type="TouchScreenButton" parent="MobileControls/Node2D" unique_id=713080459]
-z_index = -1
+z_index = 6
 position = Vector2(1048, 476.00003)
 scale = Vector2(5, 5)
 texture_normal = SubResource("AtlasTexture_oml6q")
 passby_press = true
 action = "move_up"
 visibility_mode = 1
+script = ExtResource("9_5xvak")
 
 [node name="TouchScreenButton2" type="TouchScreenButton" parent="MobileControls/Node2D" unique_id=719213634]
-z_index = -1
+z_index = 6
 position = Vector2(1133, 562)
 scale = Vector2(5, 5)
 texture_normal = SubResource("AtlasTexture_5xvak")
 passby_press = true
 action = "move_right"
 visibility_mode = 1
+script = ExtResource("9_5xvak")
 
 [node name="TouchScreenButton3" type="TouchScreenButton" parent="MobileControls/Node2D" unique_id=1770120619]
-z_index = -1
+z_index = 6
 position = Vector2(963.0001, 562)
 scale = Vector2(5, 5)
 texture_normal = SubResource("AtlasTexture_el7sf")
 passby_press = true
 action = "move_left"
 visibility_mode = 1
+script = ExtResource("9_5xvak")
 
 [node name="TouchScreenButton4" type="TouchScreenButton" parent="MobileControls/Node2D" unique_id=1798212175]
-z_index = -1
+z_index = 6
 position = Vector2(1048.0001, 562)
 scale = Vector2(5, 5)
 texture_normal = SubResource("AtlasTexture_misd6")
 passby_press = true
 action = "move_down"
 visibility_mode = 1
+script = ExtResource("9_5xvak")
 
 [node name="TouchScreenButton5" type="TouchScreenButton" parent="MobileControls/Node2D" unique_id=1642089245]
-z_index = -1
+z_index = 6
 position = Vector2(1200, 10)
 scale = Vector2(4, 4)
 texture_normal = SubResource("AtlasTexture_uh6pt")
 action = "menu"
+visibility_mode = 1
+script = ExtResource("9_5xvak")
+
+[node name="TouchScreenButton6" type="TouchScreenButton" parent="MobileControls/Node2D" unique_id=1644009090]
+z_index = 6
+position = Vector2(878, 562.00006)
+scale = Vector2(5, 5)
+texture_normal = SubResource("AtlasTexture_raa88")
+action = "run"
+visibility_mode = 1
+script = ExtResource("9_5xvak")
 
 [connection signal="gui_input" from="ColorRect" to="ColorRect" method="_on_gui_input"]
+[connection signal="pressed" from="MobileControls/Node2D/TouchScreenButton6" to="MobileControls/Node2D/TouchScreenButton6" method="_on_pressed"]

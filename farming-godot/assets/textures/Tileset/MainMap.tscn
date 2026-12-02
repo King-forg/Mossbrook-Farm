@@ -41,6 +41,7 @@
 [ext_resource type="AudioStream" uid="uid://dc6atqrqucnyh" path="res://assets/music/wood_footstep.mp3" id="33_644oa"]
 [ext_resource type="PackedScene" uid="uid://uasnxo0dbkyu" path="res://entity/red_fox.tscn" id="37_1vs4o"]
 [ext_resource type="Texture2D" uid="uid://bja0fxyq2q5c5" path="res://Farm RPG/UI/button.png" id="38_1vs4o"]
+[ext_resource type="Script" uid="uid://74noxnxednry" path="res://Coded/tscn_scenes/mobile_controls_view.gd" id="39_d6c6c"]
 [ext_resource type="PackedScene" uid="uid://dcx3lbuqtjscs" path="res://Coded/tscn_scenes/hotbars.tscn" id="40_fg5l2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nqi14"]
@@ -1013,6 +1014,7 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="CanvasLayer/BottomPrompt" unique_id=1243699285 groups=["bottom_prompt"]]
 layout_mode = 2
@@ -1026,10 +1028,12 @@ scale = Vector2(4, 4)
 texture_normal = SubResource("AtlasTexture_3om3c")
 action = "interact"
 visibility_mode = 1
+script = ExtResource("39_d6c6c")
 
 [node name="Main" parent="CanvasLayer" unique_id=827415956 instance=ExtResource("40_fg5l2")]
 custom_minimum_size = Vector2(640, 360)
 custom_maximum_size = Vector2(1280, 720)
+metadata/_edit_use_anchors_ = true
 
 [node name="CenterContainer" type="MarginContainer" parent="CanvasLayer" unique_id=1820522401]
 anchors_preset = 8
@@ -1059,6 +1063,7 @@ layout_mode = 2
 color = Color(0.1254902, 0.1254902, 0.1254902, 0.8980392)
 
 [node name="UI" parent="CanvasLayer/CenterContainer/MarginContainer" unique_id=2101708682 instance=ExtResource("16_2jyu2")]
+z_index = 0
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
