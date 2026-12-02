@@ -6,18 +6,22 @@
 | Movement            | WASD    |
 | Menu                | F       |
 | Interact            | E       |
+| Close menu          | X       |
+| Interact            | LMB     |
+| Move hotbar         | Scroll  |
 
  # The start of a cool farming game! Credits are below.
 
-![End of week 2](https://farming.web.kingf.org/assets/week-2/06.png)
+![End of week 3](https://farming.web.kingf.org/assets/week-3/01.png)
 
 
 Schedule:
- | Week   | Desc                                         | Status   |
- |--------|----------------------------------------------|----------|
- | Week 1 | Port it over and create some basic functions | Complete |
- | Week 2 | Create custom house and sfx with a new map   | Complete |
- | Week 3 | Create a fully functioning                   | WIP      |
+ | Week   | Desc                                           | Status   |
+ |--------|------------------------------------------------|----------|
+ | Week 1 | Port it over and create some basic functions   | Complete |
+ | Week 2 | Create custom house and sfx with a new map     | Complete |
+ | Week 3 | Create a fully functioning hotbar and main menu| Complete |
+ | Week 4 | Mobile Support                                            | WIP      |
 
 
 You currently spawn in the debug world. If you press F for menu, and click the person icon, it will take you to the main map where the majority of the new features will be in.
@@ -36,6 +40,14 @@ Includes:
  - Collisions on new map
  - SFX for footsteps
  - footsteps change speed based on speed of player
+ - NEW - Main menu screen
+ - NEW - Scrolling landscape in main menu
+ - NEW - Hotbar
+ - NEW - Items in hotbar
+ - NEW - Animations for items
+ - NEW - MANY bugs have been fixed
+ - NEW - Executable repo has changed https://github.com/King-forg/Mossbrook-Farm-Executable
+
 
 I basically made this because I wanted to be able to made a large scale project. For example, a game.
 The goal for this game is to be able to be a game where you farm crops and things while following along with a story of some kind. However this isn't final.
@@ -44,9 +56,10 @@ The name is still wip so if you have any ideas for a name, you can dm me on slac
 I created this using godot and also used the assets from the credits in credit.txt.
 
 # Running
-It is on itch.io
- - https://kingforg.itch.io/farming
- - Newer version is on https://farming.kingf.org. I plan on changing settings on it so that it will run better and smoother for different aspect ratios and also should have a start menu.
+It is on MY WEBSITE NOW!!
+ - mossbrookgfarm.kingf.org
+ - WEEK 5 IS V2
+ - WEEK 6 IS V3
 
 
 Other credits are in the credit.txt file.
