@@ -10,17 +10,17 @@ func _ready() -> void:
 	_toggle_keyboard(!Globals.inputtype)
 
 
-func _on_mobile_pressed() -> void:
+func _on_mobile_pressed(toggled_on: bool) -> void:
 	%click.play()
-	Globals.inputtype = true
-	_toggle_mobile(true)
-	_toggle_keyboard(false)
+	Globals.inputtype = !toggled_on
+	_toggle_mobile(!toggled_on)
+	_toggle_keyboard(toggled_on)
 
-func _on_keyboard_pressed() -> void:
+func _on_keyboard_pressed(toggled_on: bool) -> void:
 	%click.play()
-	Globals.inputtype = false
-	_toggle_mobile(false)
-	_toggle_keyboard(true)
+	Globals.inputtype = toggled_on
+	_toggle_mobile(toggled_on)
+	_toggle_keyboard(!toggled_on)
 
 
 func _toggle_mobile(toggled_on: bool) -> void:

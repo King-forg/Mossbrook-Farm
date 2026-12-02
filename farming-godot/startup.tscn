@@ -43,6 +43,7 @@ grow_vertical = 2
 color = Color(0.11130001, 0.14, 0.098, 1)
 
 [node name="Label" type="Label" parent="." unique_id=1329762100]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

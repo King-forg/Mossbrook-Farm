@@ -3,6 +3,7 @@ extends Button
 var iformat : float
 
 func _on_pressed() -> void:
+	%Label.hide()
 	%Controls.show()
 	for i in range(50):
 		iformat = (50-i) / 10.0
