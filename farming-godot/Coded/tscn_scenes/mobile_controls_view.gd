@@ -1,4 +1,5 @@
 extends TouchScreenButton
 
-func _process(delta: float) -> void:
+func _init():
 	set("visible", Globals.inputtype)
+	print("Set visible")
