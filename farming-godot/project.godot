@@ -17,8 +17,8 @@ run/main_scene="uid://dqts38nitayxe"
 config/quit_on_go_back=false
 config/features=PackedStringArray("4.7", "GL Compatibility")
 run/max_fps=60
-boot_splash/bg_color=Color(0.14117648, 0.3254902, 0.14117648, 1)
-boot_splash/image="uid://bbsb0h3rupw7e"
+boot_splash/bg_color=Color(0.10980392, 0.14117648, 0.09803922, 1)
+boot_splash/show_image=false
 config/icon="uid://bbsb0h3rupw7e"
 boot_splash/minimum_display_time=30
 

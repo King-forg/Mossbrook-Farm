@@ -466,6 +466,11 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 stream = ExtResource("7_d7xot")
 
+[node name="click2" type="AudioStreamPlayer" parent="." unique_id=1332177624]
+unique_name_in_owner = true
+stream = ExtResource("7_d7xot")
+pitch_scale = 4.0
+
 [connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
 [connection signal="toggled" from="Controls/ButtonArea/VBoxContainer/Mobile/Button" to="Controls/ButtonArea/VBoxContainer" method="_on_mobile_pressed"]
 [connection signal="toggled" from="Controls/ButtonArea/VBoxContainer/Keyboard/Button" to="Controls/ButtonArea/VBoxContainer" method="_on_keyboard_pressed"]
