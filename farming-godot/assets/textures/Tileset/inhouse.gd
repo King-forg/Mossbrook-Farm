@@ -1,7 +1,7 @@
 extends Area2D
 
 @export var interact: TouchScreenButton
-@export var inhouse: String = "res://Coded/House/house_thing.tscn"
+@export var inhouse: String = "res://in_playerhouse.tscn"
 
 var player_inside: bool = false
 
@@ -23,8 +23,15 @@ func _process(_delta: float) -> void:
 	if player_inside and Input.is_action_just_pressed("interact"):
 		enter_house()
 
+var running := false
 
 func enter_house() -> void:
+	if running:
+		return
+	GameState.player_position = %"Player".position
+	GameState.has_saved_position = true
+	GameState.camera_position = %"Player/Camera2D".position
+	running = true
 	print("enter_house called")
 	var player := get_tree().get_first_node_in_group("player") as Node2D
 	if player != null:
@@ -38,11 +45,27 @@ func enter_house() -> void:
 	if not ResourceLoader.exists(inhouse):
 		push_error("House scene not found: " + inhouse)
 		return
-
+	var vel2 := 1.00
+	%Player.can_move = false
 	%Dooropen.show()
-	await get_tree().create_timer(1).timeout
-
+	var animright : Vector2
+	for i in range(50):
+		var oldpos : Vector2 = %Player.position
+		if %Player.position.x > -214:
+			%Player.position.x -= 0.1 * vel2
+			animright = %Player.position - oldpos
+		elif %Player.position.x < -218:
+			%Player.position.x += 0.1 * vel2
+			animright = %Player.position - oldpos
+		else:
+			animright = %Player.position - oldpos
+		%"Player/PlayerAnimation".update_animation(animright, false)
+		%Player.position.y -= 0.125 * vel2
+		vel2 += 0.03
+		await get_tree().create_timer(0.01).timeout
 	var result := get_tree().change_scene_to_file(inhouse)
+	%Player.can_move = true
+	running = false
 	print("change_scene result: ", result, " (0 = OK)")
 
 

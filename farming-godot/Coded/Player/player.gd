@@ -3,7 +3,8 @@ extends CharacterBody2D
 
 @export var speed: float = 50.0
 @export var run_speed: float = 80.0
-
+var can_move := true
+var is_swimming := false
 var footstep_timer: float = 0.0
 @export var floor_ray: RayCast2D
 
@@ -16,6 +17,9 @@ var footstep_timer: float = 0.0
 
 func hotbaritem(selection, item):
 	pass
+
+func set_swimming(value: bool) -> void:
+	is_swimming = value
 
 func play_footstep(sound: AudioStream) -> void:
 	for player in footstep_players:
@@ -89,6 +93,9 @@ func _ready() -> void:
 		GameState.has_saved_position = false
 
 func _physics_process(delta: float) -> void:
+	if not can_move:
+		return
+	
 	var direction := Input.get_vector(
 		"move_left",
 		"move_right",
@@ -110,7 +117,8 @@ func _physics_process(delta: float) -> void:
 	
 	$PlayerAnimation.update_animation(
 		direction,
-		Input.is_action_pressed("run")
+		Input.is_action_pressed("run"),
+		is_swimming
 	)
 
 	# Footstep timer

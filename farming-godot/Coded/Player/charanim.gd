@@ -15,13 +15,14 @@ const itemanims := {
 	"iron_pickaxe": "pickaxe",
 	"iron_shovel": "shovel",
 	"iron_sickle": "sickle",
-	"iron_staff": "staff"
+	"iron_staff": "staff",
+	"under": "swimemer"
 }
 
 func item_animation(direction: Vector2, itemid: String) -> void:
 	if not itemanims.has(itemid):
 		return
-
+	
 	Globals.itemsanim = true
 	if direction != Vector2.ZERO:
 		if abs(direction.x) > abs(direction.y):
@@ -50,8 +51,17 @@ func item_animation(direction: Vector2, itemid: String) -> void:
 		animation_name = "staff-" + last_direction
 	elif itemid == "iron_shovel":
 		animation_name = "shovel-" + last_direction
-		
-		
+	elif itemid == "under":
+		if Globals.under == false:
+			animation_name = "swimemer-" + last_direction
+			get_parent().can_move = false
+			play_backwards(animation_name)
+			return
+		elif Globals.under == true:
+			animation_name = "swimemer-" + last_direction
+			get_parent().can_move = false
+			play(animation_name)
+			return
 	if not sprite_frames.has_animation(animation_name):
 		Globals.itemsanim = false
 		return
@@ -60,12 +70,26 @@ func item_animation(direction: Vector2, itemid: String) -> void:
 
 
 func _on_animation_finished() -> void:
+	if animation.begins_with("swimemer-"):
+		if Globals.under:
+			get_parent().can_move = true
+			Globals.under = false
+			Globals.itemsanim = false
+			return
+		else:
+			get_parent().can_move = true
+			Globals.under = true
+			Globals.itemsanim = false
+			return
 	var prefix := String(animation).get_slice("-", 0)
 	if itemanims.values().has(prefix):
 		Globals.itemsanim = false
 
-
-func update_animation(direction: Vector2, running: bool) -> void:
+var running1 := false
+func update_animation(direction: Vector2, running: bool, swimming: bool) -> void:
+	if running1:
+		return
+	running1 = true
 	if Globals.itemsanim == false:
 		if direction != Vector2.ZERO:
 
@@ -81,9 +105,13 @@ func update_animation(direction: Vector2, running: bool) -> void:
 				last_direction = "forward"
 				flip_h = false
 
-			var animation_name = ""
-
-			if running:
+			var animation_name: String
+			if swimming:
+				if Globals.under:
+					animation_name = "swimsub-" + last_direction
+				else:
+					animation_name = "swim-" + last_direction
+			elif running:
 				animation_name = "run-" + last_direction
 			else:
 				animation_name = "walk-" + last_direction
@@ -92,6 +120,13 @@ func update_animation(direction: Vector2, running: bool) -> void:
 				play(animation_name)
 
 		else:
+			if swimming:
+				if Globals.under:
+					play("swimsub-" + last_direction)
+				else:
+					play("swimidle-" + last_direction)
+				running1 = false
+				return
 			match last_direction:
 				"backward":
 					play("idle-backward")
@@ -99,3 +134,4 @@ func update_animation(direction: Vector2, running: bool) -> void:
 					play("idle-forward")
 				"right":
 					play("idle-right")
+	running1 = false

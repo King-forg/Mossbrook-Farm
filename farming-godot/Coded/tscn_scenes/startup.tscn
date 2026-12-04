@@ -1,19 +1,19 @@
 [gd_scene format=3 uid="uid://dqts38nitayxe"]
 
-[ext_resource type="Script" uid="uid://1sq4ujh7koxw" path="res://startup.gd" id="1_ltcgh"]
-[ext_resource type="FontFile" uid="uid://bc8jvptmnefro" path="res://assets/PixelatedEleganceRegular-ovawB.ttf" id="2_u6427"]
-[ext_resource type="Script" uid="uid://dkulsk2obkhpa" path="res://skipstartup.gd" id="3_u6427"]
-[ext_resource type="Texture2D" uid="uid://bja0fxyq2q5c5" path="res://Farm RPG/UI/button.png" id="4_ob02o"]
-[ext_resource type="Script" uid="uid://bygit4yqx8c7c" path="res://Mobile.gd" id="5_d7xot"]
-[ext_resource type="Texture2D" uid="uid://bhwpquq551imo" path="res://Farm RPG/UI/HUD.png" id="6_1yj0u"]
-[ext_resource type="AudioStream" uid="uid://dwarae2p51f6" path="res://assets/music/click.mp3" id="7_d7xot"]
+[ext_resource type="FontFile" uid="uid://bc8jvptmnefro" path="res://assets/PixelatedEleganceRegular-ovawB.ttf" id="1_l2dw3"]
+[ext_resource type="Script" uid="uid://1sq4ujh7koxw" path="res://Coded/UI/mainmenu/startup.gd" id="2_fm8y7"]
+[ext_resource type="Script" uid="uid://dkulsk2obkhpa" path="res://Coded/UI/mainmenu/skipstartup.gd" id="3_set22"]
+[ext_resource type="Texture2D" uid="uid://bja0fxyq2q5c5" path="res://Farm RPG/UI/button.png" id="4_7p7n3"]
+[ext_resource type="Script" uid="uid://bygit4yqx8c7c" path="res://Coded/UI/mainmenu/Mobile.gd" id="5_xbjyt"]
+[ext_resource type="Texture2D" uid="uid://bhwpquq551imo" path="res://Farm RPG/UI/HUD.png" id="6_j6dlt"]
+[ext_resource type="AudioStream" uid="uid://dwarae2p51f6" path="res://assets/music/click.mp3" id="7_o1ilt"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_3om3c"]
-font = ExtResource("2_u6427")
+font = ExtResource("1_l2dw3")
 font_size = 32
 
 [sub_resource type="LabelSettings" id="LabelSettings_iuunu"]
-font = ExtResource("2_u6427")
+font = ExtResource("1_l2dw3")
 font_size = 32
 font_color = Color(0.12156863, 0.12156863, 0.21960784, 1)
 outline_size = 2
@@ -21,7 +21,7 @@ outline_color = Color(0.05490196, 0.05490196, 0.11372549, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_nqi14"]
 line_spacing = 0.0
-font = ExtResource("2_u6427")
+font = ExtResource("1_l2dw3")
 font_size = 26
 font_color = Color(0.12156863, 0.12156863, 0.21960784, 1)
 
@@ -61,7 +61,7 @@ for the best experience"
 label_settings = SubResource("LabelSettings_3om3c")
 horizontal_alignment = 1
 vertical_alignment = 1
-script = ExtResource("1_ltcgh")
+script = ExtResource("2_fm8y7")
 
 [node name="Button" type="Button" parent="." unique_id=1352080029]
 layout_mode = 1
@@ -71,7 +71,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 flat = true
-script = ExtResource("3_u6427")
+script = ExtResource("3_set22")
 
 [node name="Controls" type="MarginContainer" parent="." unique_id=1100584685]
 unique_name_in_owner = true
@@ -104,7 +104,7 @@ custom_maximum_size = Vector2(19, 562)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
-texture = ExtResource("4_ob02o")
+texture = ExtResource("4_7p7n3")
 region_rect = Rect2(93, 34, 3, 3)
 
 [node name="L" type="NinePatchRect" parent="Controls/Square" unique_id=1460832748]
@@ -114,7 +114,7 @@ custom_maximum_size = Vector2(19, 562)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
-texture = ExtResource("4_ob02o")
+texture = ExtResource("4_7p7n3")
 region_rect = Rect2(48, 36, 3, 3)
 
 [node name="M" type="NinePatchRect" parent="Controls/Square" unique_id=361368413]
@@ -124,7 +124,7 @@ custom_maximum_size = Vector2(579, 570)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-texture = ExtResource("4_ob02o")
+texture = ExtResource("4_7p7n3")
 region_rect = Rect2(78, 39, 3, 3)
 
 [node name="TR" type="NinePatchRect" parent="Controls/Square" unique_id=67707341]
@@ -134,7 +134,7 @@ custom_maximum_size = Vector2(19, 19)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0
-texture = ExtResource("4_ob02o")
+texture = ExtResource("4_7p7n3")
 region_rect = Rect2(93, 16, 3, 3)
 
 [node name="TL" type="NinePatchRect" parent="Controls/Square" unique_id=442490775]
@@ -144,7 +144,7 @@ custom_maximum_size = Vector2(19, 19)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
-texture = ExtResource("4_ob02o")
+texture = ExtResource("4_7p7n3")
 region_rect = Rect2(48, 16, 3, 3)
 
 [node name="BL" type="NinePatchRect" parent="Controls/Square" unique_id=755551817]
@@ -154,7 +154,7 @@ custom_maximum_size = Vector2(19, 38)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
-texture = ExtResource("4_ob02o")
+texture = ExtResource("4_7p7n3")
 region_rect = Rect2(48, 58, 3, 6)
 
 [node name="BR" type="NinePatchRect" parent="Controls/Square" unique_id=1436974896]
@@ -164,7 +164,7 @@ custom_maximum_size = Vector2(19, 38)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
-texture = ExtResource("4_ob02o")
+texture = ExtResource("4_7p7n3")
 region_rect = Rect2(93, 58, 3, 6)
 
 [node name="B" type="NinePatchRect" parent="Controls/Square" unique_id=1591804365]
@@ -174,7 +174,7 @@ custom_maximum_size = Vector2(562, 38)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
-texture = ExtResource("4_ob02o")
+texture = ExtResource("4_7p7n3")
 region_rect = Rect2(75, 58, 3, 6)
 
 [node name="T" type="NinePatchRect" parent="Controls/Square" unique_id=2023701608]
@@ -184,7 +184,7 @@ custom_maximum_size = Vector2(562, 19)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
-texture = ExtResource("4_ob02o")
+texture = ExtResource("4_7p7n3")
 region_rect = Rect2(78, 16, 3, 3)
 
 [node name="ButtonArea" type="MarginContainer" parent="Controls" unique_id=1753822022]
@@ -199,7 +199,7 @@ size_flags_vertical = 4
 z_index = 5
 layout_mode = 2
 size_flags_vertical = 4
-script = ExtResource("5_d7xot")
+script = ExtResource("5_xbjyt")
 
 [node name="Mobile" type="MarginContainer" parent="Controls/ButtonArea/VBoxContainer" unique_id=1155529894]
 z_index = 5
@@ -214,7 +214,7 @@ custom_maximum_size = Vector2(19, 112)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
-texture = ExtResource("4_ob02o")
+texture = ExtResource("4_7p7n3")
 region_rect = Rect2(93, 30, 3, 3)
 
 [node name="L" type="NinePatchRect" parent="Controls/ButtonArea/VBoxContainer/Mobile" unique_id=68580607]
@@ -224,7 +224,7 @@ custom_maximum_size = Vector2(19, 112)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
-texture = ExtResource("4_ob02o")
+texture = ExtResource("4_7p7n3")
 region_rect = Rect2(48, 30, 3, 3)
 
 [node name="M" type="NinePatchRect" parent="Controls/ButtonArea/VBoxContainer/Mobile" unique_id=1807554741]
@@ -234,7 +234,7 @@ custom_maximum_size = Vector2(462, 476)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-texture = ExtResource("4_ob02o")
+texture = ExtResource("4_7p7n3")
 region_rect = Rect2(80, 30, 3, 3)
 
 [node name="TR" type="NinePatchRect" parent="Controls/ButtonArea/VBoxContainer/Mobile" unique_id=804069096]
@@ -244,7 +244,7 @@ custom_maximum_size = Vector2(19, 19)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0
-texture = ExtResource("4_ob02o")
+texture = ExtResource("4_7p7n3")
 region_rect = Rect2(93, 16, 3, 3)
 
 [node name="TL" type="NinePatchRect" parent="Controls/ButtonArea/VBoxContainer/Mobile" unique_id=374613460]
@@ -254,7 +254,7 @@ custom_maximum_size = Vector2(19, 19)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
-texture = ExtResource("4_ob02o")
+texture = ExtResource("4_7p7n3")
 region_rect = Rect2(48, 16, 3, 3)
 
 [node name="BL" type="NinePatchRect" parent="Controls/ButtonArea/VBoxContainer/Mobile" unique_id=697133231]
@@ -264,7 +264,7 @@ custom_maximum_size = Vector2(19, 38)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
-texture = ExtResource("4_ob02o")
+texture = ExtResource("4_7p7n3")
 region_rect = Rect2(48, 58, 3, 6)
 
 [node name="BR" type="NinePatchRect" parent="Controls/ButtonArea/VBoxContainer/Mobile" unique_id=681539025]
@@ -274,7 +274,7 @@ custom_maximum_size = Vector2(19, 38)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
-texture = ExtResource("4_ob02o")
+texture = ExtResource("4_7p7n3")
 region_rect = Rect2(93, 58, 3, 6)
 
 [node name="B" type="NinePatchRect" parent="Controls/ButtonArea/VBoxContainer/Mobile" unique_id=697165649]
@@ -284,7 +284,7 @@ custom_maximum_size = Vector2(462, 38)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
-texture = ExtResource("4_ob02o")
+texture = ExtResource("4_7p7n3")
 region_rect = Rect2(89, 58, 3, 6)
 
 [node name="T" type="NinePatchRect" parent="Controls/ButtonArea/VBoxContainer/Mobile" unique_id=192119571]
@@ -294,7 +294,7 @@ custom_maximum_size = Vector2(462, 19)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
-texture = ExtResource("4_ob02o")
+texture = ExtResource("4_7p7n3")
 region_rect = Rect2(83, 16, 3, 3)
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Controls/ButtonArea/VBoxContainer/Mobile" unique_id=191629276]
@@ -316,7 +316,7 @@ custom_maximum_size = Vector2(80, 80)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-texture = ExtResource("6_1yj0u")
+texture = ExtResource("6_j6dlt")
 region_rect = Rect2(34, 65, 14, 14)
 
 [node name="Button" type="Button" parent="Controls/ButtonArea/VBoxContainer/Mobile" unique_id=553335469]
@@ -338,7 +338,7 @@ custom_maximum_size = Vector2(19, 112)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
-texture = ExtResource("4_ob02o")
+texture = ExtResource("4_7p7n3")
 region_rect = Rect2(93, 30, 3, 3)
 
 [node name="L" type="NinePatchRect" parent="Controls/ButtonArea/VBoxContainer/Keyboard" unique_id=519560714]
@@ -348,7 +348,7 @@ custom_maximum_size = Vector2(19, 112)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
-texture = ExtResource("4_ob02o")
+texture = ExtResource("4_7p7n3")
 region_rect = Rect2(48, 30, 3, 3)
 
 [node name="M" type="NinePatchRect" parent="Controls/ButtonArea/VBoxContainer/Keyboard" unique_id=1864658518]
@@ -358,7 +358,7 @@ custom_maximum_size = Vector2(462, 476)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-texture = ExtResource("4_ob02o")
+texture = ExtResource("4_7p7n3")
 region_rect = Rect2(80, 30, 3, 3)
 
 [node name="TR" type="NinePatchRect" parent="Controls/ButtonArea/VBoxContainer/Keyboard" unique_id=1201479581]
@@ -368,7 +368,7 @@ custom_maximum_size = Vector2(19, 19)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0
-texture = ExtResource("4_ob02o")
+texture = ExtResource("4_7p7n3")
 region_rect = Rect2(93, 16, 3, 3)
 
 [node name="TL" type="NinePatchRect" parent="Controls/ButtonArea/VBoxContainer/Keyboard" unique_id=201133364]
@@ -378,7 +378,7 @@ custom_maximum_size = Vector2(19, 19)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
-texture = ExtResource("4_ob02o")
+texture = ExtResource("4_7p7n3")
 region_rect = Rect2(48, 16, 3, 3)
 
 [node name="BL" type="NinePatchRect" parent="Controls/ButtonArea/VBoxContainer/Keyboard" unique_id=1912041783]
@@ -388,7 +388,7 @@ custom_maximum_size = Vector2(19, 38)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
-texture = ExtResource("4_ob02o")
+texture = ExtResource("4_7p7n3")
 region_rect = Rect2(48, 58, 3, 6)
 
 [node name="BR" type="NinePatchRect" parent="Controls/ButtonArea/VBoxContainer/Keyboard" unique_id=2128153756]
@@ -398,7 +398,7 @@ custom_maximum_size = Vector2(19, 38)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
-texture = ExtResource("4_ob02o")
+texture = ExtResource("4_7p7n3")
 region_rect = Rect2(93, 58, 3, 6)
 
 [node name="B" type="NinePatchRect" parent="Controls/ButtonArea/VBoxContainer/Keyboard" unique_id=858991879]
@@ -408,7 +408,7 @@ custom_maximum_size = Vector2(462, 38)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
-texture = ExtResource("4_ob02o")
+texture = ExtResource("4_7p7n3")
 region_rect = Rect2(89, 58, 3, 6)
 
 [node name="T" type="NinePatchRect" parent="Controls/ButtonArea/VBoxContainer/Keyboard" unique_id=182072124]
@@ -418,7 +418,7 @@ custom_maximum_size = Vector2(462, 19)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
-texture = ExtResource("4_ob02o")
+texture = ExtResource("4_7p7n3")
 region_rect = Rect2(83, 16, 3, 3)
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Controls/ButtonArea/VBoxContainer/Keyboard" unique_id=102052294]
@@ -440,7 +440,7 @@ custom_maximum_size = Vector2(80, 80)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-texture = ExtResource("6_1yj0u")
+texture = ExtResource("6_j6dlt")
 region_rect = Rect2(65, 18, 14, 14)
 
 [node name="Button" type="Button" parent="Controls/ButtonArea/VBoxContainer/Keyboard" unique_id=720828079]
@@ -464,11 +464,11 @@ horizontal_alignment = 1
 
 [node name="click" type="AudioStreamPlayer" parent="." unique_id=666454630]
 unique_name_in_owner = true
-stream = ExtResource("7_d7xot")
+stream = ExtResource("7_o1ilt")
 
 [node name="click2" type="AudioStreamPlayer" parent="." unique_id=1332177624]
 unique_name_in_owner = true
-stream = ExtResource("7_d7xot")
+stream = ExtResource("7_o1ilt")
 pitch_scale = 4.0
 
 [connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

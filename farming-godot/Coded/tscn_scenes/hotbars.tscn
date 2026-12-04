@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://dcx3lbuqtjscs"]
 
 [ext_resource type="Texture2D" uid="uid://w114t4b886so" path="res://Farm RPG/UI/Inventory/Slots.png" id="1_foms5"]
-[ext_resource type="Script" uid="uid://b0fnd0heiamjq" path="res://Coded/tscn_scenes/defaults.gd" id="1_gbhsc"]
+[ext_resource type="Script" uid="uid://b0fnd0heiamjq" path="res://Coded/Player/defaults.gd" id="1_gbhsc"]
 [ext_resource type="Texture2D" uid="uid://dugmv80ryahvu" path="res://Farm RPG/UI/Bars.png" id="2_ekhde"]
 [ext_resource type="Script" uid="uid://bik4xjxaj5xs6" path="res://Coded/UI/health.gd" id="2_lueaw"]
-[ext_resource type="Script" uid="uid://5sicwr07p870" path="res://Coded/tscn_scenes/click_item.gd" id="4_8vxso"]
+[ext_resource type="Script" uid="uid://5sicwr07p870" path="res://Coded/Player/click_item.gd" id="4_8vxso"]
 [ext_resource type="Script" uid="uid://b0bme6hh4ub4w" path="res://Coded/UI/hotbarselect.gd" id="4_lueaw"]
 [ext_resource type="Script" uid="uid://dv7qdypbv7hk6" path="res://Coded/Items/Scripts/Inventoryslot.gd" id="5_dt88p"]
 [ext_resource type="Resource" uid="uid://bshlh5xnpaujr" path="res://Coded/Items/Data/iron/iron_sword.tres" id="6_dt88p"]
-[ext_resource type="Script" uid="uid://74noxnxednry" path="res://Coded/tscn_scenes/mobile_controls_view.gd" id="9_5xvak"]
+[ext_resource type="Script" uid="uid://74noxnxednry" path="res://Coded/UI/mobile_controls_view.gd" id="9_5xvak"]
 [ext_resource type="Texture2D" uid="uid://bja0fxyq2q5c5" path="res://Farm RPG/UI/button.png" id="9_sboau"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lueaw"]
