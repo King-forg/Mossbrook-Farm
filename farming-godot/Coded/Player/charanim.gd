@@ -20,6 +20,7 @@ const itemanims := {
 }
 
 func item_animation(direction: Vector2, itemid: String) -> void:
+	Globals.itemid = itemid
 	if not itemanims.has(itemid):
 		return
 	

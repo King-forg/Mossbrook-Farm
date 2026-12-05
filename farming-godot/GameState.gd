@@ -15,6 +15,6 @@ var inputtype : bool = false
 var housetype : bool = false # Has big house?
 var inwater := false
 var under := false
-
+var itemid : String
 
 signal itemanimsignal(direction ,itemid)

@@ -44,6 +44,10 @@ region = Rect2(752, 256, 16, 16)
 atlas = ExtResource("9_sboau")
 region = Rect2(144, 256, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_yxqml"]
+atlas = ExtResource("9_sboau")
+region = Rect2(144, 273, 16, 15)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_31srp"]
 atlas = ExtResource("9_sboau")
 region = Rect2(768, 256, 16, 16)
@@ -606,10 +610,11 @@ script = ExtResource("9_5xvak")
 
 [node name="TouchScreenButton10" type="TouchScreenButton" parent="MobileControls/Node2D" unique_id=84275641]
 z_index = 6
-position = Vector2(62, 194)
+position = Vector2(62, 191.00002)
 scale = Vector2(3.3, 3.3)
 texture_normal = SubResource("AtlasTexture_uh6pt")
-action = "Click"
+texture_pressed = SubResource("AtlasTexture_yxqml")
+action = "buttonclick"
 visibility_mode = 1
 script = ExtResource("9_5xvak")
 
@@ -638,8 +643,10 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -54.0
-offset_top = -105.0
+offset_left = -69.0
+offset_top = -120.0
+offset_right = -15.0
+offset_bottom = -15.0
 grow_horizontal = 0
 grow_vertical = 0
 
@@ -927,4 +934,4 @@ texture = ExtResource("2_ekhde")
 region_rect = Rect2(83, 36, 10, 9)
 
 [connection signal="gui_input" from="ColorRect" to="ColorRect" method="_on_gui_input"]
-[connection signal="pressed" from="MobileControls/Node2D/TouchScreenButton6" to="MobileControls/Node2D/TouchScreenButton6" method="_on_pressed"]
+[connection signal="pressed" from="MobileControls/Node2D/TouchScreenButton10" to="MobileControls/Node2D/TouchScreenButton10" method="_on_pressed"]

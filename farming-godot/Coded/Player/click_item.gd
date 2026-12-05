@@ -30,6 +30,10 @@ func signalanimation() -> void:
 	Globals.itemanimsignal.emit(Globals.direction, slot.item_data.item_id)
 
 func _on_gui_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+	if Globals.inputtype == false:
+		if event is InputEventMouseButton:
+			if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+				signalanimation()
+	elif Globals.inputtype:
+		if Input.is_action_pressed("buttonclick"):
 			signalanimation()
