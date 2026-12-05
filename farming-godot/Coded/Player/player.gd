@@ -3,6 +3,7 @@ extends CharacterBody2D
 
 @export var speed: float = 50.0
 @export var run_speed: float = 80.0
+@export var swim_speed: float = 35.0
 var can_move := true
 var is_swimming := false
 var footstep_timer: float = 0.0
@@ -12,6 +13,8 @@ var footstep_timer: float = 0.0
 @export var grass_sound: Array[AudioStream] = []
 @export var wood_sound: Array[AudioStream] = []
 @export var stone_sound: Array[AudioStream] = []
+@export var water_sound: Array[AudioStream] = []
+
 
 @export var footstep_players: Array[AudioStreamPlayer2D]
 
@@ -20,22 +23,29 @@ func hotbaritem(selection, item):
 
 func set_swimming(value: bool) -> void:
 	is_swimming = value
+	Globals.inwater = value
 
-func play_footstep(sound: AudioStream) -> void:
+func play_footstep(sound: AudioStream, is_water_footstep: bool = false) -> void:
 	for player in footstep_players:
 		if not is_instance_valid(player):
 			continue
 		
 		if not player.playing:
 			player.stream = sound
-			player.pitch_scale = randf_range(0.92, 1.08)
+			if is_water_footstep:
+				player.pitch_scale = randf_range(0.8, 1.2)
+			else:
+				player.pitch_scale = randf_range(0.92, 1.08)
 			player.play()
 			return
 	
 	var player = footstep_players[0]
 	player.stop()
 	player.stream = sound
-	player.pitch_scale = randf_range(0.92, 1.08)
+	if is_water_footstep:
+		player.pitch_scale = randf_range(0.8, 1.2)
+	else:
+		player.pitch_scale = randf_range(0.92, 1.08)
 	player.play()
 
 func footstepsound() -> void:
@@ -55,6 +65,7 @@ func footstepsound() -> void:
 		return
 		
 	var clips: Array[AudioStream] = []
+	var is_water_footstep := false
 	
 	if collider.get_collision_layer_value(1):
 		clips = default_sound
@@ -68,13 +79,17 @@ func footstepsound() -> void:
 	elif collider.get_collision_layer_value(4):
 		clips = stone_sound
 	
+	elif collider.get_collision_layer_value(8):
+		clips = water_sound
+		is_water_footstep = true
+	
 	else:
 		clips = default_sound
 	
 	if clips.is_empty():
 		return
 		
-	play_footstep(clips.pick_random())
+	play_footstep(clips.pick_random(), is_water_footstep)
 
 func _ready() -> void:
 	add_to_group("player")
@@ -107,9 +122,14 @@ func _physics_process(delta: float) -> void:
 	
 	var currentspeed := speed
 	
+	if Globals.inwater:
+		currentspeed = swim_speed
+	
 	if Input.is_action_pressed("run"):
+		if Globals.inwater == false:
+			currentspeed = run_speed
 		
-		currentspeed = run_speed
+			
 	
 	velocity = direction * currentspeed
 	
@@ -127,7 +147,9 @@ func _physics_process(delta: float) -> void:
 		
 		if footstep_timer <= 0.0:
 			footstepsound()
-			if Input.is_action_pressed("run"):
+			if Globals.inwater == true:
+				footstep_timer = 0.8
+			elif Input.is_action_pressed("run"):
 				footstep_timer = 0.2
 			else:	
 				footstep_timer = 0.6

@@ -18,7 +18,7 @@ var health: int
 @onready var health0 = get_node("Bar/BarVal/0")
 
 func _ready() -> void:
-	fileread()
+	health = Globals.health
 	healthchange(health)
 
 func fileread() -> void:
@@ -199,7 +199,6 @@ func healthchange(healthnum) -> void:
 		health0.show()
 
 func _process(delta: float) -> void:
-	if health != newhealth:
-		health = newhealth
-		filewrite("health", health)
+	if health != Globals.health:
+		health = Globals.health
 		healthchange(health)

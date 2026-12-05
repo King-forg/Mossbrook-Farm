@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://byxv0dc8trha4" path="res://Coded/Player/player.gd" id="1_e80uo"]
 [ext_resource type="Texture2D" uid="uid://bgpr4sk32rh2o" path="res://assets/textures/Character/Idle.png" id="1_kpjcp"]
+[ext_resource type="AudioStream" uid="uid://bnqjjjqukfg41" path="res://assets/music/water_footstep.mp3" id="2_13tjg"]
 [ext_resource type="Texture2D" uid="uid://dldn2ouqaqu0" path="res://assets/textures/Character/Walk.png" id="2_kne1u"]
 [ext_resource type="Texture2D" uid="uid://bqtubm8k8cqw" path="res://Farm RPG/Character/Character/Pre-made/Josh/Axe.png" id="2_xpsgm"]
 [ext_resource type="Texture2D" uid="uid://vea2gojrra70" path="res://Farm RPG/Character/Character/Pre-made/Josh/Pickaxe.png" id="4_7ikvb"]
@@ -15,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://bot2iqd2p7l63" path="res://Farm RPG/Character/Character/Pre-made/Josh/Swim/Coming out of the water.png" id="10_r0dor"]
 [ext_resource type="Texture2D" uid="uid://ck0te4ro7j1k2" path="res://Farm RPG/Character/Character/Pre-made/Josh/Swim/Idle.png" id="11_13tjg"]
 [ext_resource type="Texture2D" uid="uid://bxtj4gx5ihmau" path="res://Farm RPG/Character/Character/Pre-made/Josh/Swim/submerged.png" id="12_hpv5d"]
+[ext_resource type="AudioStream" uid="uid://cd281rw682d1v" path="res://assets/music/submerge.mp3" id="17_13tjg"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bmqck"]
 atlas = ExtResource("2_xpsgm")
@@ -663,6 +665,10 @@ region = Rect2(64, 64, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_wk1pe"]
 atlas = ExtResource("12_hpv5d")
 region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tpvmj"]
+atlas = ExtResource("12_hpv5d")
+region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xpsgm"]
 atlas = ExtResource("4_lqbkm")
@@ -1565,6 +1571,30 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_tpvmj")
+}],
+"loop": 1,
+"name": &"swimsubidle-backward",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tpvmj")
+}],
+"loop": 1,
+"name": &"swimsubidle-forward",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tpvmj")
+}],
+"loop": 1,
+"name": &"swimsubidle-right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_xpsgm")
 }, {
 "duration": 1.0,
@@ -1746,13 +1776,12 @@ motion_mode = 1
 script = ExtResource("1_e80uo")
 speed = 35.0
 run_speed = 60.0
+water_sound = Array[AudioStream]([ExtResource("2_13tjg")])
 
 [node name="PlayerAnimation" type="AnimatedSprite2D" parent="." unique_id=1043508649]
 position = Vector2(0, -7)
 sprite_frames = SubResource("SpriteFrames_e80uo")
-animation = &"swimemer-forward"
-frame = 2
-frame_progress = 1.0
+animation = &"swimsubidle-backward"
 script = ExtResource("4_cxr5p")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1994822105]
@@ -1767,5 +1796,9 @@ position_smoothing_enabled = true
 position_smoothing_speed = 3.7
 rotation_smoothing_enabled = true
 script = ExtResource("5_cxr5p")
+
+[node name="Submerge" type="AudioStreamPlayer" parent="." unique_id=90361260]
+unique_name_in_owner = true
+stream = ExtResource("17_13tjg")
 
 [connection signal="animation_finished" from="PlayerAnimation" to="PlayerAnimation" method="_on_animation_finished"]

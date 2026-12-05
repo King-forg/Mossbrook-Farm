@@ -49,19 +49,23 @@ func item_animation(direction: Vector2, itemid: String) -> void:
 		animation_name = "sickle-" + last_direction
 	elif itemid == "iron_staff":
 		animation_name = "staff-" + last_direction
+		Globals.staffactive = true
 	elif itemid == "iron_shovel":
 		animation_name = "shovel-" + last_direction
 	elif itemid == "under":
-		if Globals.under == false:
-			animation_name = "swimemer-" + last_direction
-			get_parent().can_move = false
-			play_backwards(animation_name)
-			return
-		elif Globals.under == true:
-			animation_name = "swimemer-" + last_direction
-			get_parent().can_move = false
-			play(animation_name)
-			return
+		if Globals.inwater == true:
+			if Globals.under == false:
+				animation_name = "swimemer-" + last_direction
+				get_parent().can_move = false
+				play_backwards(animation_name)
+				%Submerge.play()
+				return
+			elif Globals.under == true:
+				animation_name = "swimemer-" + last_direction
+				get_parent().can_move = false
+				play(animation_name)
+				%Submerge.play()
+				return
 	if not sprite_frames.has_animation(animation_name):
 		Globals.itemsanim = false
 		return
@@ -122,7 +126,7 @@ func update_animation(direction: Vector2, running: bool, swimming: bool) -> void
 		else:
 			if swimming:
 				if Globals.under:
-					play("swimsub-" + last_direction)
+					play("swimsubidle-" + last_direction)
 				else:
 					play("swimidle-" + last_direction)
 				running1 = false
