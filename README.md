@@ -9,11 +9,12 @@
 | Close menu          | X       |
 | Interact            | LMB     |
 | Move hotbar         | Scroll  |
+| Hop in water        | Space   |
+| Dive under water    | R       |
 
  # The start of a cool farming game! Credits are below.
 
-![End of week 3](https://farming.web.kingf.org/assets/week-3/01.png)
-
+![End of week 4](https://mossbrookfarm.kingf.org/v4/image.png)
 
 Schedule:
  | Week   | Desc                                           | Status   |
@@ -21,10 +22,11 @@ Schedule:
  | Week 1 | Port it over and create some basic functions   | Complete |
  | Week 2 | Create custom house and sfx with a new map     | Complete |
  | Week 3 | Create a fully functioning hotbar and main menu| Complete |
- | Week 4 | Mobile Support                                            | WIP      |
+ | Week 4 | Mobile Support/Water stuff/Save/load handling  | Complete |
+ | Week 5 |                                                |          |
 
 
-You currently spawn in the debug world. If you press F for menu, and click the person icon, it will take you to the main map where the majority of the new features will be in.
+You currently spawn in the main menu. If you press new game and main map/story, it brings you to main map where the majority of the new features will be in.
 
 Includes:
  - Collision
@@ -60,6 +62,8 @@ It is on MY WEBSITE NOW!!
  - mossbrookgfarm.kingf.org
  - WEEK 5 IS V2
  - WEEK 6 IS V3
+ - WEEK 7 IS V4
+   and so forth
 
 
 Other credits are in the credit.txt file.
