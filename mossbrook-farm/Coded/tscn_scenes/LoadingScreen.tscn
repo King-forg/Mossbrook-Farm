@@ -1,0 +1,149 @@
+[gd_scene format=3 uid="uid://c1ojcit80gisa"]
+
+[ext_resource type="Script" uid="uid://cxcxf20h3nuhb" path="res://Coded/Scenes/LoadingScreen.gd" id="1_loading"]
+[ext_resource type="FontFile" uid="uid://bc8jvptmnefro" path="res://assets/PixelatedEleganceRegular-ovawB.ttf" id="2_dhqi2"]
+[ext_resource type="Script" uid="uid://t5ckgjwsppti" path="res://Coded/tscn_scenes/travelling.gd" id="3_5gbyl"]
+[ext_resource type="Script" uid="uid://cru7aq23jpr4g" path="res://Coded/tscn_scenes/loading_guy.gd" id="4_fwt4v"]
+[ext_resource type="Texture2D" uid="uid://5pm1fwb0x5xo" path="res://Farm RPG/Character/Character/Pre-made/Josh/Run.png" id="5_rjmej"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_tsvk1"]
+font = ExtResource("2_dhqi2")
+font_size = 28
+font_color = Color(0.81396306, 0.24113163, 4.813075e-07, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jtqjg"]
+atlas = ExtResource("5_rjmej")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qx7iv"]
+atlas = ExtResource("5_rjmej")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ndod"]
+atlas = ExtResource("5_rjmej")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c5stv"]
+atlas = ExtResource("5_rjmej")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dpa40"]
+atlas = ExtResource("5_rjmej")
+region = Rect2(128, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hqfx3"]
+atlas = ExtResource("5_rjmej")
+region = Rect2(160, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1gifp"]
+atlas = ExtResource("5_rjmej")
+region = Rect2(192, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4jj7v"]
+atlas = ExtResource("5_rjmej")
+region = Rect2(224, 64, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nqi14"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jtqjg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qx7iv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ndod")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c5stv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dpa40")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hqfx3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1gifp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4jj7v")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 20.0
+}]
+
+[node name="LoadingScreen" type="CanvasLayer" unique_id=1663031271]
+layer = 100
+script = ExtResource("1_loading")
+
+[node name="Root" type="Control" parent="." unique_id=702726509]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="ColorRect" parent="Root" unique_id=1400420240]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.10980392, 0.14117648, 0.09803922, 1)
+
+[node name="BottomContainer" type="Control" parent="Root" unique_id=1886032598]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -40.0
+offset_right = 180.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Root/BottomContainer" unique_id=391608033]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Label" type="Label" parent="Root/BottomContainer/VBoxContainer" unique_id=1425206949]
+layout_mode = 2
+text = "Travelling........."
+label_settings = SubResource("LabelSettings_tsvk1")
+horizontal_alignment = 1
+script = ExtResource("3_5gbyl")
+
+[node name="ColorRect" type="ColorRect" parent="Root/BottomContainer/VBoxContainer" unique_id=732105531]
+custom_minimum_size = Vector2(0, 50)
+custom_maximum_size = Vector2(-1, 50)
+layout_mode = 2
+color = Color(1, 1, 1, 0)
+
+[node name="ProgressBar" type="ProgressBar" parent="Root/BottomContainer/VBoxContainer" unique_id=620399405]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 24)
+layout_mode = 2
+step = 1.0
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1976801664]
+script = ExtResource("4_fwt4v")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1589564062]
+position = Vector2(0, 390)
+sprite_frames = SubResource("SpriteFrames_nqi14")
+frame_progress = 0.23510872
