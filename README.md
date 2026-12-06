@@ -14,7 +14,7 @@
 
  # The start of a cool farming game! Credits are below.
 
-![End of week 4](https://mossbrookfarm.kingf.org/v4/image.png)
+![End of week 4](https://raw.githubusercontent.com/King-forg/Mossbrook-Farm-Executable/refs/heads/main/v4/image.png)
 
 Schedule:
  | Week   | Desc                                           | Status   |
