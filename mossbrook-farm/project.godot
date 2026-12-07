@@ -65,6 +65,7 @@ folder_colors={
 [global_group]
 
 music=""
+collisionforest=""
 
 [gui]
 
@@ -151,7 +152,7 @@ pointing/emulate_touch_from_mouse=true
 
 [layer_names]
 
-2d_physics/layer_1="Default"
+2d_physics/layer_1="Collision"
 2d_physics/layer_2="Grass"
 2d_physics/layer_3="Stone"
 2d_physics/layer_4="Wood"
