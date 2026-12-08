@@ -1769,7 +1769,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cxr5p"]
-size = Vector2(11, 3)
+size = Vector2(11, 4.5)
 
 [node name="Player" type="CharacterBody2D" unique_id=3873286]
 motion_mode = 1
@@ -1785,7 +1785,7 @@ animation = &"swimsubidle-backward"
 script = ExtResource("4_cxr5p")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1994822105]
-position = Vector2(1, 0)
+position = Vector2(1, -0.75)
 shape = SubResource("RectangleShape2D_cxr5p")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=50660532]
