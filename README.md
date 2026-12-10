@@ -1,6 +1,10 @@
 # farming-godot
 ## Cosy farming game
 
+
+()[https://hackatime.hackclub.com/api/v1/badge/U0C2P00H77U/King-forg/Mossbrook-Farm]
+
+
 | Control             | Keybind |
 | ------------------- | ------- |
 | Movement            | WASD    |
