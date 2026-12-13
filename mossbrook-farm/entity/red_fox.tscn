@@ -263,11 +263,11 @@ animations = [{
 script = ExtResource("1_voclg")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=681919222]
-position = Vector2(-0.5, -5)
+position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_7vnwo")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=665570869]
-position = Vector2(0, -14)
+position = Vector2(0.5, -14)
 sprite_frames = SubResource("SpriteFrames_3om3c")
 animation = &"run-up"
 script = ExtResource("3_voclg")

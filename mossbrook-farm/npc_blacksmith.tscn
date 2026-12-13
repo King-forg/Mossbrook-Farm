@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://cn22mrsfjqj56"]
 
 [ext_resource type="Texture2D" uid="uid://c88y03sptebt2" path="res://Farm RPG/Character/NPC'S/Blacksmith/Premade/Alaric/Blacksmith Idle.png" id="1_ai1q3"]
+[ext_resource type="Script" uid="uid://daw7xea3jj1g7" path="res://npc_pier_path.gd" id="1_l4qsq"]
 [ext_resource type="Texture2D" uid="uid://dmvlwahygs65v" path="res://Farm RPG/Character/NPC'S/Blacksmith/Premade/Alaric/Blacksmith Walk.png" id="2_l4qsq"]
+[ext_resource type="Script" uid="uid://oy2myc8m86c8" path="res://npc-animations.gd" id="4_3p7gb"]
+[ext_resource type="Script" uid="uid://bvev72jifk1y0" path="res://npc_interact.gd" id="5_gnwyq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3p7gb"]
 atlas = ExtResource("1_ai1q3")
@@ -327,17 +330,34 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3k6dx"]
-size = Vector2(10, 5)
+size = Vector2(11, 5)
 
-[node name="NPC Blacksmith" type="Node2D" unique_id=1870009529]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3om3c"]
+size = Vector2(44, 42.5)
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=2072373121]
+[node name="NPC Blacksmith" type="CharacterBody2D" unique_id=978496613]
+script = ExtResource("1_l4qsq")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=2037505412]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=778235469]
+position = Vector2(0, -10)
 sprite_frames = SubResource("SpriteFrames_nqi14")
-animation = &"walk-right"
-frame_progress = 0.37729144
+animation = &"idle-backward"
+script = ExtResource("4_3p7gb")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1868307889]
-position = Vector2(0, 7.5)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1182706013]
+position = Vector2(0.5, -2.5)
 shape = SubResource("RectangleShape2D_3k6dx")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=452204551]
+
+[node name="InteractArea" type="Area2D" parent="." unique_id=1702303164]
+collision_layer = 257
+collision_mask = 257
+script = ExtResource("5_gnwyq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea" unique_id=95555361]
+position = Vector2(0, -10.25)
+shape = SubResource("RectangleShape2D_3om3c")
+
+[connection signal="body_entered" from="InteractArea" to="InteractArea" method="_on_body_entered"]
+[connection signal="body_exited" from="InteractArea" to="InteractArea" method="_on_body_exited"]

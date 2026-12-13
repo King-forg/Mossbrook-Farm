@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://c2lqir8ppbtky" path="res://entity/character_animation.gd" id="3_etjra"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g3erh"]
-size = Vector2(8, 5)
+size = Vector2(8, 6)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ad40f"]
 atlas = ExtResource("2_etjra")
@@ -113,11 +113,10 @@ animations = [{
 script = ExtResource("1_ktbuw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1053977020]
-position = Vector2(0, -2.5)
 shape = SubResource("RectangleShape2D_g3erh")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1627863688]
-position = Vector2(0, -7)
+position = Vector2(0, -6)
 sprite_frames = SubResource("SpriteFrames_7vnwo")
 animation = &"walk-down"
 script = ExtResource("3_etjra")

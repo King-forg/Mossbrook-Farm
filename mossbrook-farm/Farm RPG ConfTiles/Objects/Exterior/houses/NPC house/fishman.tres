@@ -13,7 +13,7 @@ texture = ExtResource("1_wvpca")
 0:0/size_in_atlas = Vector2i(3, 6)
 0:0/0 = 0
 0:0/0/texture_origin = Vector2i(0, 3)
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-20, -16, 20, -16, 20, 4, -20, 4)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -16.727272, 24, -16.727272, 24, 22.545456, 19.636364, 22.545456, 19.636364, 3.636364, -18.181818, 3.636364, -18.181818, 22.545456, -24, 22.545456)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xwi5u"]
 texture = ExtResource("2_b3v72")

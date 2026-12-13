@@ -113,11 +113,11 @@ animations = [{
 script = ExtResource("1_5fxvg")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=681919222]
-position = Vector2(-0.5, -5)
+position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_7vnwo")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=665570869]
-position = Vector2(0, -14)
+position = Vector2(0.5, -14)
 sprite_frames = SubResource("SpriteFrames_nqi14")
 animation = &"walk-down"
 script = ExtResource("3_qu1mt")

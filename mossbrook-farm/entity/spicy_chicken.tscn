@@ -86,7 +86,6 @@ animation = &"walk-up"
 script = ExtResource("3_3ihet")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1050861499]
-position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_esjqf")
 
 [node name="Timer" type="Timer" parent="." unique_id=495406265]

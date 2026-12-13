@@ -81,7 +81,6 @@ motion_mode = 1
 script = ExtResource("2_b8sg0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=113749819]
-position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_y3jl4")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=880111152]

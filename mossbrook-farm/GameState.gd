@@ -22,6 +22,7 @@ var inwater := false
 var under := false
 var itemid : String
 var inpselect := false
+var typing := false
 
 var house_config: Dictionary = {}
 var has_house_config := false

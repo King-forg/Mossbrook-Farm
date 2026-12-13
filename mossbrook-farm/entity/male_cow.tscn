@@ -107,19 +107,19 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6yto4"]
-size = Vector2(13, 12)
+size = Vector2(14, 7)
 
 [node name="male-cow" type="CharacterBody2D" unique_id=130796086]
 script = ExtResource("1_bnp4l")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1272336051]
-position = Vector2(0, -14)
+position = Vector2(0.5, -14)
 sprite_frames = SubResource("SpriteFrames_nqi14")
 animation = &"walk-down"
 script = ExtResource("3_b473f")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1529909169]
-position = Vector2(-0.5, -5)
+position = Vector2(0, -1.5)
 shape = SubResource("RectangleShape2D_6yto4")
 
 [node name="Timer" type="Timer" parent="." unique_id=2100131510]
