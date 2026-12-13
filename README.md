@@ -26,7 +26,7 @@ Schedule:
 
 You currently spawn in the debug world. If you press F for menu, and click the person icon, it will take you to the main map where the majority of the new features will be in.
 
-Includes:
+Includes: 
  - Collision
  - Tile based rendering
  - GUI
@@ -40,13 +40,30 @@ Includes:
  - Collisions on new map
  - SFX for footsteps
  - footsteps change speed based on speed of player
- - NEW - Main menu screen
- - NEW - Scrolling landscape in main menu
- - NEW - Hotbar
- - NEW - Items in hotbar
- - NEW - Animations for items
- - NEW - MANY bugs have been fixed
- - NEW - Executable repo has changed https://github.com/King-forg/Mossbrook-Farm-Executable
+ - Main menu screen
+ - Scrolling landscape in main menu
+ - Hotbar
+ - Items in hotbar
+ - Animations for items
+ - MANY bugs have been fixed
+ - Executable repo has changed https://github.com/King-forg/Mossbrook-Farm-Executable
+ - A bit of reorganising all the files
+ - I added a threaded loading screen
+ - Support for mobile and lets people select at the start which they would like to choose
+ - There is now an interior to the house and you can go in by interacting with the door!
+ - You can now hop into the water and swim! 
+ - In the water, you can jump in from the pier with space and then use the staff at the edge to get back out!
+ - You can now drown in the water however you cant die...
+ - Complete save/load features making it so you can save where you are up to and it downloads it. In the main menu you can
+    upload the .json and it puts you back where you are!
+ - NEW - There are now 3 NPCs which you can:
+           - Talk to
+           - They navigate their area
+ - NEW - I have coded the fox to be able to run away sleep and more!
+ - NEW - Added 2 dogs which follow you wherever you go!
+ - NEW - Larger map!
+
+THE RELEASE IS FOR WINDOWS BECAUSE THE WEB VERSION IS SUPER BUGGY AND ANNOYING ILL FIX IT FOR NEXT WEEK I PROMISE
 
 
 I basically made this because I wanted to be able to made a large scale project. For example, a game.
