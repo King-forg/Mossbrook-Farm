@@ -43,11 +43,18 @@ func _process(delta: float) -> void:
 			$AnimatedSprite2D.animation = "idle-forward"
 			$AnimatedSprite2D.changestatus("Idle")
 			talk.dialogueend.connect(_on_dialogue_end, CONNECT_ONE_SHOT)
-			if self.name == "NPC Blacksmith":
-				
-				talk.call("play", randomspeech.pick_random(), "Blacksmith")
-			else:
-				talk.call("play", randomspeech.pick_random(), "Chef")
+			var npc_id: String
+			match self.name:
+				"NPC Blacksmith":
+					npc_id = "Blacksmith"
+				"NPC Cook":
+					npc_id = "Chef"
+				"NPC-pirate":
+					npc_id = "pirate"
+				_:
+					push_error("no dialogue npc id configured for " + self.name)
+					return
+			talk.call("play", randomspeech.pick_random(), npc_id)
 
 func _on_dialogue_end(_group: String) -> void:
 	if state == State.Talking:
