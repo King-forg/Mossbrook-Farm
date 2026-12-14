@@ -348,7 +348,10 @@ script = ExtResource("4_3p7gb")
 position = Vector2(0.5, -2.5)
 shape = SubResource("RectangleShape2D_3k6dx")
 
-[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=452204551]
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=452204551 groups=["collisionpier"]]
+path_max_distance = 10.0
+navigation_layers = 2
+debug_enabled = true
 
 [node name="InteractArea" type="Area2D" parent="." unique_id=1702303164]
 collision_layer = 257

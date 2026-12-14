@@ -65,13 +65,13 @@ func _ready() -> void:
 	
 # loading the txt after this
 
-func loadfile(path: String):
+func loadfile(path: String) -> bool:
+	groups.clear()
+	declared.clear()
 	var file := FileAccess.open(path, FileAccess.READ)
 	if file == null:
 		push_error("couldnt open dialogue file")
-		return
-	groups.clear()
-	declared.clear()
+		return false
 	var group := ""
 	var entry = null
 	while not file.eof_reached():
@@ -103,6 +103,7 @@ func loadfile(path: String):
 				var reply := choicerx.sub(answer.get_string(2), "", true).strip_edges()
 				entry["responses"][int(answer.get_string(1))-1] =reply
 	print("loaded dialogue groups: ", groups.keys())
+	return true
 
 #playgroup
 
@@ -200,7 +201,7 @@ func _process(delta: float) -> void:
 			finish()
 			
 func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed("ui_accept"):
+	if not event.is_action_pressed("ui_accept") and not event.is_action_pressed("interact"):
 		return
 	if typing:
 		#skips to end of line

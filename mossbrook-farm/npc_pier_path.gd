@@ -30,19 +30,14 @@ func set_player_inside(value: bool) -> void:
 func _process(delta: float) -> void:
 	if playerinside:
 		if Input.is_action_just_pressed("interact"):
-			if Globals.typing:
+			if state == State.Talking or Globals.typing:
 				return
-			talking = true
 			var talk = get_tree().current_scene.get_node_or_null("CanvasLayer/Talking/DialogueBox")
 			if talk == null:
 				push_error("Could not find CanvasLayer/Talking/DialogueBox")
 				return
-			talk.call("loadfile", "res://Coded/Dialogue/dialoguesample.txt")
-			state = State.Talking
-			velocity = Vector2.ZERO
-			$AnimatedSprite2D.animation = "idle-forward"
-			$AnimatedSprite2D.changestatus("Idle")
-			talk.dialogueend.connect(_on_dialogue_end, CONNECT_ONE_SHOT)
+			if not talk.call("loadfile", "res://Coded/Dialogue/dialoguesample.txt"):
+				return
 			var npc_id: String
 			match self.name:
 				"NPC Blacksmith":
@@ -54,7 +49,17 @@ func _process(delta: float) -> void:
 				_:
 					push_error("no dialogue npc id configured for " + self.name)
 					return
-			talk.call("play", randomspeech.pick_random(), npc_id)
+			var groupname: String = randomspeech.pick_random()
+			if not talk.groups.has(groupname):
+				push_error("Dialogue group not found " + groupname)
+				return
+			talk.dialogueend.connect(_on_dialogue_end, CONNECT_ONE_SHOT)
+			talking = true
+			state = State.Talking
+			velocity = Vector2.ZERO
+			$AnimatedSprite2D.animation = "idle-forward"
+			$AnimatedSprite2D.changestatus("Idle")
+			talk.call("play", groupname, npc_id)
 
 func _on_dialogue_end(_group: String) -> void:
 	if state == State.Talking:
@@ -116,7 +121,7 @@ func movepath(speed: float) -> void:
 func snap(candidate: Vector2) -> Vector2:
 	var map := get_world_2d().navigation_map
 	var snappoint := NavigationServer2D.map_get_closest_point(map, candidate)
-	var path := NavigationServer2D.map_get_path(map, global_position, snappoint, true)
+	var path := NavigationServer2D.map_get_path(map, global_position, snappoint, true, navagent.navigation_layers)
 	if path.is_empty() or path[-1].distance_to(snappoint) > 5.0:
 		return Vector2.INF
 	return snappoint

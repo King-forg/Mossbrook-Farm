@@ -147,6 +147,8 @@ texture = ExtResource("2_kyqyu")
 0:13/0 = 0
 0:11/size_in_atlas = Vector2i(2, 2)
 0:11/0 = 0
+12:19/size_in_atlas = Vector2i(3, 3)
+12:19/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ei0u4"]
 texture = ExtResource("3_8fgh0")

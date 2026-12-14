@@ -30,7 +30,7 @@ region = Rect2(608, 256, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2smwu"]
 atlas = ExtResource("9_sboau")
-region = Rect2(433, 256, 15, 16)
+region = Rect2(432, 256, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3vfc4"]
 atlas = ExtResource("9_sboau")
