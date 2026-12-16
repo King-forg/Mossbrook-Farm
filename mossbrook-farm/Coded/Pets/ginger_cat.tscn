@@ -11,7 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://bja0fxyq2q5c5" path="res://Farm RPG/UI/button.png" id="9_pg43v"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2hijm"]
-size = Vector2(14, 6)
+size = Vector2(4, 4)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0eevc"]
 atlas = ExtResource("2_fj0s0")
@@ -372,7 +372,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_fmdwe")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"starteat-left",
 "speed": 5.0
 }, {
@@ -469,19 +469,25 @@ atlas = ExtResource("9_pg43v")
 region = Rect2(304, 0, 16, 16)
 
 [node name="Ginger Cat" type="CharacterBody2D" unique_id=798890258]
+y_sort_enabled = true
 script = ExtResource("1_78bdp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1593210686]
-position = Vector2(0, -3)
+position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_2hijm")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=947019656]
 position = Vector2(0, -13)
 sprite_frames = SubResource("SpriteFrames_eq4s6")
-animation = &"walk-backward"
+animation = &"starteat-left"
 script = ExtResource("3_8f8lk")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1462745371]
+path_desired_distance = 3.0
+target_desired_distance = 3.0
+path_max_distance = 10.0
+debug_enabled = true
+debug_path_custom_point_size = 0.68
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1452322540]
 
@@ -490,6 +496,7 @@ position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_0s7dj")
 
 [node name="Emotions" type="TextureRect" parent="." unique_id=2071776834]
+visible = false
 custom_minimum_size = Vector2(16, 16)
 custom_maximum_size = Vector2(16, 16)
 offset_left = -12.0

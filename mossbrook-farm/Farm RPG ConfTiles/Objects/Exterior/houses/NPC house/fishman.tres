@@ -10,10 +10,12 @@
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sx2we"]
 texture = ExtResource("1_wvpca")
-0:0/size_in_atlas = Vector2i(3, 6)
+0:2/size_in_atlas = Vector2i(3, 4)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-22.545456, 9.454546, -19.636364, 9.454546, -19.636364, -9.454546, 19.636364, -9.454546, 19.636364, 9.454546, 22.545456, 9.454546, 22.545456, -32.727272, -22.545456, -32.727272)
+0:0/size_in_atlas = Vector2i(3, 2)
 0:0/0 = 0
-0:0/0/texture_origin = Vector2i(0, 3)
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, -16.727272, 24, -16.727272, 24, 22.545456, 19.636364, 22.545456, 19.636364, 3.636364, -18.181818, 3.636364, -18.181818, 22.545456, -24, 22.545456)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-22.545456, 9.454546, 22.545456, 9.454546, 22.545456, 16.727274, -22.545456, 16.727274)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xwi5u"]
 texture = ExtResource("2_b3v72")
@@ -54,7 +56,8 @@ texture = ExtResource("4_ifoew")
 0:0/size_in_atlas = Vector2i(5, 7)
 0:0/0 = 0
 0:0/0/texture_origin = Vector2i(0, 30)
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-36, -16, 36, -16, 36, 24, -36, 24)
+0:0/0/y_sort_origin = 20
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-36, -16, 36, -16, 37.09091, 34.18182, -37.09091, 34.18182)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jso7j"]
 texture = ExtResource("5_udot2")

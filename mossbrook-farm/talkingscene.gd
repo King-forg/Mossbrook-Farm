@@ -6,6 +6,13 @@ func _ready() -> void:
 	hide()
 	set_state(false)
 	starttalkin()
+	%Player.can_move = true
+
+func _process(delta: float) -> void:
+	if self.visible == true:
+		%Player.can_move = false
+	else:
+		%Player.can_move = true
 
 func set_state(value: bool) -> void:
 	for i in find_children("*", "NinePatchRect", true, false):

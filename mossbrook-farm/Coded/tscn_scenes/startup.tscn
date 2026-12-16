@@ -466,11 +466,13 @@ wait_time = 5.0
 [node name="click" type="AudioStreamPlayer" parent="." unique_id=666454630]
 unique_name_in_owner = true
 stream = ExtResource("7_o1ilt")
+bus = &"SFX"
 
 [node name="click2" type="AudioStreamPlayer" parent="." unique_id=1332177624]
 unique_name_in_owner = true
 stream = ExtResource("7_o1ilt")
 pitch_scale = 4.0
+bus = &"SFX"
 
 [connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
 [connection signal="toggled" from="Controls/ButtonArea/VBoxContainer/Mobile/Button" to="Controls/ButtonArea/VBoxContainer" method="_on_mobile_pressed"]

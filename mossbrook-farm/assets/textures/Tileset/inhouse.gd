@@ -63,7 +63,7 @@ func enter_house() -> void:
 		%Player.position.y -= 0.125 * vel2
 		vel2 += 0.03
 		await get_tree().create_timer(0.01).timeout
-		loadscene(inhouse)
+	loadscene(inhouse)
 
 const loadingscreenpath := preload("res://Coded/tscn_scenes/LoadingScreen.tscn")
 

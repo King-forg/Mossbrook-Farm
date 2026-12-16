@@ -1801,5 +1801,6 @@ script = ExtResource("5_cxr5p")
 [node name="Submerge" type="AudioStreamPlayer" parent="." unique_id=90361260]
 unique_name_in_owner = true
 stream = ExtResource("17_13tjg")
+bus = &"SFX"
 
 [connection signal="animation_finished" from="PlayerAnimation" to="PlayerAnimation" method="_on_animation_finished"]

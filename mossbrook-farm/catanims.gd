@@ -45,6 +45,12 @@ func play_action():
 	
 	if not sprite_frames.has_animation(animationname):
 		animationname = action + "-left"
+		if not sprite_frames.has_animation(animationname):
+			animationname = action + "-right"
+			if not sprite_frames.has_animation(animationname):
+				animationname = action + "-forward"
+				if not sprite_frames.has_animation(animationname):
+					animationname = action + "-backward"
 		
 	if not sprite_frames.has_animation(animationname):
 		return

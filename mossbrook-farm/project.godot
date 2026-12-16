@@ -68,6 +68,7 @@ music=""
 collisionforest=""
 collisionpier=""
 worldarea=""
+inhousenpc1=""
 
 [gui]
 

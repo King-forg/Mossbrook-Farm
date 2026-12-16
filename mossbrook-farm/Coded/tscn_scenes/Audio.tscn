@@ -6,3 +6,4 @@
 script = ExtResource("1_op46j")
 
 [node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=59545103 groups=["music"]]
+bus = &"Music"

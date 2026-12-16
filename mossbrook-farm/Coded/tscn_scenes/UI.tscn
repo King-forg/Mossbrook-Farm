@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bam1avc1fkhn3"]
 
 [ext_resource type="Texture2D" uid="uid://spqpa2bvdfk7" path="res://Farm RPG/UI/0.2.png" id="1_b3bc3"]
+[ext_resource type="Script" uid="uid://blhkqntc4c2ia" path="res://Coded/UI/audio_settings.gd" id="1_lcpln"]
 [ext_resource type="Texture2D" uid="uid://jfjhpmw23ioq" path="res://Farm RPG/UI/dialogue box.png" id="2_g6l6n"]
 [ext_resource type="Texture2D" uid="uid://bja0fxyq2q5c5" path="res://Farm RPG/UI/button.png" id="2_qui0h"]
 [ext_resource type="Script" uid="uid://mg17x25klnn7" path="res://Coded/Scenes/scenechange].gd" id="3_i1vam"]
@@ -10,12 +11,23 @@
 [ext_resource type="Script" uid="uid://c7w5vgh5b57d3" path="res://Coded/UI/power.gd" id="4_2n5f6"]
 [ext_resource type="Script" uid="uid://cxlojrkd3i1xk" path="res://Coded/tscn_scenes/savegame.gd" id="4_elnvf"]
 [ext_resource type="Script" uid="uid://yji3se1s888m" path="res://Coded/UI/musicTOGGLE.gd" id="5_27c8x"]
+[ext_resource type="FontFile" uid="uid://bc8jvptmnefro" path="res://assets/PixelatedEleganceRegular-ovawB.ttf" id="11_pki82"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_pki82"]
 load_path = "res://.godot/imported/button.png-b65aaa4c1258bc80bc14e3ce8dfcea72.ctex"
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lcpln"]
 load_path = "res://.godot/imported/button.png-b65aaa4c1258bc80bc14e3ce8dfcea72.ctex"
+
+[sub_resource type="LabelSettings" id="LabelSettings_nqi14"]
+font = ExtResource("11_pki82")
+font_size = 10
+font_color = Color(0.10980392, 0.039215688, 0.09411765, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_lcpln"]
+font = ExtResource("11_pki82")
+font_size = 7
+font_color = Color(0.10980392, 0.039215688, 0.09411765, 1)
 
 [node name="UI" type="Control" unique_id=2101708682]
 layout_mode = 3
@@ -24,6 +36,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_lcpln")
 
 [node name="InGameMenu" type="MarginContainer" parent="." unique_id=214338064]
 layout_mode = 1
@@ -193,17 +206,19 @@ script = ExtResource("5_27c8x")
 unique_name_in_owner = true
 stream = ExtResource("4_0mc3e")
 mix_target = 1
+bus = &"SFX"
 
 [node name="Light" type="NinePatchRect" parent="InGameMenu/MainInGameMenu/VBoxContainer" unique_id=808961990]
 custom_minimum_size = Vector2(240, 240)
 custom_maximum_size = Vector2(240, 240)
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 3
+size_flags_vertical = 6
 texture = ExtResource("2_g6l6n")
 region_rect = Rect2(0, 48, 48, 48)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light" unique_id=1276003671]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 1.0
@@ -341,6 +356,352 @@ script = ExtResource("3_qui0h")
 layout_mode = 2
 toggle_mode = true
 flat = true
+
+[node name="Scrollbars" type="VBoxContainer" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light" unique_id=1677985589]
+custom_minimum_size = Vector2(225, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Master" type="HBoxContainer" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light/Scrollbars" unique_id=1059459727]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Labelbox" type="NinePatchRect" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light/Scrollbars/Master" unique_id=1919405772]
+custom_minimum_size = Vector2(70, 20)
+custom_maximum_size = Vector2(70, -1)
+layout_mode = 2
+offset_transform_enabled = true
+texture = ExtResource("2_qui0h")
+region_rect = Rect2(0, 81, 48, 15)
+
+[node name="Label" type="Label" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light/Scrollbars/Master/Labelbox" unique_id=145563008]
+custom_minimum_size = Vector2(60, 16)
+custom_maximum_size = Vector2(60, 16)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Master"
+label_settings = SubResource("LabelSettings_nqi14")
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 2
+text_direction = 1
+
+[node name="Slider" type="HBoxContainer" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light/Scrollbars/Master" unique_id=680299818]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="NinePatchRect2" type="NinePatchRect" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light/Scrollbars/Master/Slider" unique_id=822684075]
+custom_minimum_size = Vector2(70, 20)
+custom_maximum_size = Vector2(70, -1)
+layout_mode = 2
+offset_transform_enabled = true
+texture = ExtResource("2_qui0h")
+region_rect = Rect2(0, 81, 45, 15)
+
+[node name="HSlider" type="HSlider" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light/Scrollbars/Master/Slider/NinePatchRect2" unique_id=1774931254]
+z_index = 1
+custom_minimum_size = Vector2(120, 0)
+custom_maximum_size = Vector2(120, -1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_right = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.0
+ticks_position = 3
+
+[node name="NinePatchRect3" type="NinePatchRect" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light/Scrollbars/Master/Slider" unique_id=1580002243]
+custom_minimum_size = Vector2(70, 20)
+custom_maximum_size = Vector2(70, -1)
+layout_mode = 2
+offset_transform_enabled = true
+texture = ExtResource("2_qui0h")
+region_rect = Rect2(3, 81, 45, 15)
+
+[node name="Footstep" type="HBoxContainer" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light/Scrollbars" unique_id=755586399]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Labelbox" type="NinePatchRect" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light/Scrollbars/Footstep" unique_id=1588646568]
+custom_minimum_size = Vector2(70, 20)
+custom_maximum_size = Vector2(70, -1)
+layout_mode = 2
+offset_transform_enabled = true
+texture = ExtResource("2_qui0h")
+region_rect = Rect2(0, 81, 48, 15)
+
+[node name="Label" type="Label" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light/Scrollbars/Footstep/Labelbox" unique_id=963685959]
+custom_minimum_size = Vector2(60, 16)
+custom_maximum_size = Vector2(60, 16)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Footstep"
+label_settings = SubResource("LabelSettings_nqi14")
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 2
+text_direction = 1
+
+[node name="Slider" type="HBoxContainer" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light/Scrollbars/Footstep" unique_id=1540335116]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="NinePatchRect2" type="NinePatchRect" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light/Scrollbars/Footstep/Slider" unique_id=172953165]
+custom_minimum_size = Vector2(70, 20)
+custom_maximum_size = Vector2(70, -1)
+layout_mode = 2
+offset_transform_enabled = true
+texture = ExtResource("2_qui0h")
+region_rect = Rect2(0, 81, 45, 15)
+
+[node name="HSlider" type="HSlider" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light/Scrollbars/Footstep/Slider/NinePatchRect2" unique_id=700962034]
+z_index = 1
+custom_minimum_size = Vector2(120, 0)
+custom_maximum_size = Vector2(120, -1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_right = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.0
+ticks_position = 3
+
+[node name="NinePatchRect3" type="NinePatchRect" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light/Scrollbars/Footstep/Slider" unique_id=623918145]
+custom_minimum_size = Vector2(70, 20)
+custom_maximum_size = Vector2(70, -1)
+layout_mode = 2
+offset_transform_enabled = true
+texture = ExtResource("2_qui0h")
+region_rect = Rect2(3, 81, 45, 15)
+
+[node name="Music" type="HBoxContainer" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light/Scrollbars" unique_id=637174677]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Labelbox" type="NinePatchRect" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light/Scrollbars/Music" unique_id=744180185]
+custom_minimum_size = Vector2(70, 20)
+custom_maximum_size = Vector2(70, -1)
+layout_mode = 2
+offset_transform_enabled = true
+texture = ExtResource("2_qui0h")
+region_rect = Rect2(0, 81, 48, 15)
+
+[node name="Label" type="Label" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light/Scrollbars/Music/Labelbox" unique_id=754836776]
+custom_minimum_size = Vector2(60, 16)
+custom_maximum_size = Vector2(60, 16)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Music
+"
+label_settings = SubResource("LabelSettings_nqi14")
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 2
+text_direction = 1
+
+[node name="Slider" type="HBoxContainer" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light/Scrollbars/Music" unique_id=83144814]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="NinePatchRect2" type="NinePatchRect" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light/Scrollbars/Music/Slider" unique_id=538234878]
+custom_minimum_size = Vector2(70, 20)
+custom_maximum_size = Vector2(70, -1)
+layout_mode = 2
+offset_transform_enabled = true
+texture = ExtResource("2_qui0h")
+region_rect = Rect2(0, 81, 45, 15)
+
+[node name="HSlider" type="HSlider" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light/Scrollbars/Music/Slider/NinePatchRect2" unique_id=1758189799]
+z_index = 1
+custom_minimum_size = Vector2(120, 0)
+custom_maximum_size = Vector2(120, -1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_right = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.0
+ticks_position = 3
+
+[node name="NinePatchRect3" type="NinePatchRect" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light/Scrollbars/Music/Slider" unique_id=1207091908]
+custom_minimum_size = Vector2(70, 20)
+custom_maximum_size = Vector2(70, -1)
+layout_mode = 2
+offset_transform_enabled = true
+texture = ExtResource("2_qui0h")
+region_rect = Rect2(3, 81, 45, 15)
+
+[node name="SFX" type="HBoxContainer" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light/Scrollbars" unique_id=655164910]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Labelbox" type="NinePatchRect" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light/Scrollbars/SFX" unique_id=454959985]
+custom_minimum_size = Vector2(70, 20)
+custom_maximum_size = Vector2(70, -1)
+layout_mode = 2
+offset_transform_enabled = true
+texture = ExtResource("2_qui0h")
+region_rect = Rect2(0, 81, 48, 15)
+
+[node name="Label" type="Label" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light/Scrollbars/SFX/Labelbox" unique_id=499580678]
+custom_minimum_size = Vector2(60, 16)
+custom_maximum_size = Vector2(60, 16)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "SFX"
+label_settings = SubResource("LabelSettings_nqi14")
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 2
+text_direction = 1
+
+[node name="Slider" type="HBoxContainer" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light/Scrollbars/SFX" unique_id=1192510662]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="NinePatchRect2" type="NinePatchRect" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light/Scrollbars/SFX/Slider" unique_id=885389058]
+custom_minimum_size = Vector2(70, 20)
+custom_maximum_size = Vector2(70, -1)
+layout_mode = 2
+offset_transform_enabled = true
+texture = ExtResource("2_qui0h")
+region_rect = Rect2(0, 81, 45, 15)
+
+[node name="HSlider" type="HSlider" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light/Scrollbars/SFX/Slider/NinePatchRect2" unique_id=176801992]
+z_index = 1
+custom_minimum_size = Vector2(120, 0)
+custom_maximum_size = Vector2(120, -1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_right = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.0
+ticks_position = 3
+
+[node name="NinePatchRect3" type="NinePatchRect" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light/Scrollbars/SFX/Slider" unique_id=850034788]
+custom_minimum_size = Vector2(70, 20)
+custom_maximum_size = Vector2(70, -1)
+layout_mode = 2
+offset_transform_enabled = true
+texture = ExtResource("2_qui0h")
+region_rect = Rect2(3, 81, 45, 15)
+
+[node name="Other" type="HBoxContainer" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light/Scrollbars" unique_id=40107818]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Labelbox" type="NinePatchRect" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light/Scrollbars/Other" unique_id=159487777]
+custom_minimum_size = Vector2(70, 20)
+custom_maximum_size = Vector2(70, -1)
+layout_mode = 2
+offset_transform_enabled = true
+texture = ExtResource("2_qui0h")
+region_rect = Rect2(0, 81, 48, 15)
+
+[node name="Label" type="Label" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light/Scrollbars/Other/Labelbox" unique_id=2034540994]
+custom_minimum_size = Vector2(60, 16)
+custom_maximum_size = Vector2(60, 16)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Placeholder"
+label_settings = SubResource("LabelSettings_lcpln")
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 2
+text_direction = 1
+
+[node name="Slider" type="HBoxContainer" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light/Scrollbars/Other" unique_id=309398201]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="NinePatchRect2" type="NinePatchRect" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light/Scrollbars/Other/Slider" unique_id=5033072]
+custom_minimum_size = Vector2(70, 20)
+custom_maximum_size = Vector2(70, -1)
+layout_mode = 2
+offset_transform_enabled = true
+texture = ExtResource("2_qui0h")
+region_rect = Rect2(0, 81, 45, 15)
+
+[node name="HSlider" type="HSlider" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light/Scrollbars/Other/Slider/NinePatchRect2" unique_id=1155758795]
+z_index = 1
+custom_minimum_size = Vector2(120, 0)
+custom_maximum_size = Vector2(120, -1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_right = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.0
+ticks_position = 3
+
+[node name="NinePatchRect3" type="NinePatchRect" parent="InGameMenu/MainInGameMenu/VBoxContainer/Light/Scrollbars/Other/Slider" unique_id=831263514]
+custom_minimum_size = Vector2(70, 20)
+custom_maximum_size = Vector2(70, -1)
+layout_mode = 2
+offset_transform_enabled = true
+texture = ExtResource("2_qui0h")
+region_rect = Rect2(3, 81, 45, 15)
 
 [connection signal="pressed" from="InGameMenu/MainInGameMenu/VBoxContainer/Light3/HBoxContainer/savefile/Button" to="InGameMenu/MainInGameMenu/VBoxContainer/Light3/HBoxContainer/savefile/Button" method="_on_savefile_pressed"]
 [connection signal="pressed" from="InGameMenu/MainInGameMenu/VBoxContainer/Light/VBoxContainer/Switch1/Button" to="InGameMenu/MainInGameMenu/VBoxContainer/Light/VBoxContainer/Switch1/Switch_1OFF" method="_on_button_pressed"]
