@@ -77,6 +77,8 @@ animations = [{
 size = Vector2(14, 6)
 
 [node name="Spicy Chicken" type="CharacterBody2D" unique_id=558307896]
+collision_layer = 513
+collision_mask = 513
 script = ExtResource("1_3wsat")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1111220575]

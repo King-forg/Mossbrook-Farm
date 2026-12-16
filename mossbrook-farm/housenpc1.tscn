@@ -64,7 +64,6 @@ y_sort_enabled = true
 position = Vector2(-6, 8)
 
 [node name="Ginger Cat" parent="Node2D" unique_id=798890258 instance=ExtResource("7_5s4u5")]
-y_sort_enabled = true
 position = Vector2(-20, -30)
 
 [node name="Furnishing" type="TileMapLayer" parent="Node2D" unique_id=958682224 groups=["inhousenpc1"]]

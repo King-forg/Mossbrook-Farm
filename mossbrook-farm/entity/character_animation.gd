@@ -8,13 +8,10 @@ func update_animation(direction: Vector2):
 	if direction != Vector2.ZERO:
 		
 		if abs(direction.x) > abs(direction.y):
-			last_driection = "left" if direction.x < 0 else "right"
-			
-		elif direction.y < 0:
-			last_driection = "up"
+			last_driection = "right" if direction.y < 0 else "left"
 			
 		else:
-			last_driection = "down"
+			last_driection = "right"
 		
 		flip_h = direction.x > 0
 
@@ -26,12 +23,9 @@ func update_animation(direction: Vector2):
 
 		elif direction.x != 0 and sprite_frames.has_animation("walk-left"):
 			play("walk-left")
-
-		elif sprite_frames.has_animation("walk-down"):
-			play("walk-down")
-
-		elif sprite_frames.has_animation("walk-up"):
-			play("walk-up")
+		
+		elif sprite_frames.has_animation("walk-right"):
+			play("walk-right")
 			
 	else:
 		stop()
