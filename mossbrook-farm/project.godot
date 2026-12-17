@@ -27,6 +27,7 @@ boot_splash/minimum_display_time=30
 Globals="*uid://civmsotnf8aja"
 GameState="*res://GameState.gd"
 AudioManager="*uid://dg2e0ht28072i"
+Gemglobal="*uid://dqfj6pn2qaq66"
 
 [debug]
 
@@ -45,7 +46,7 @@ window/size/window_height_override=720
 window/stretch/mode="viewport"
 window/handheld/orientation=4
 window/vsync/vsync_mode=2
-mouse_cursor/custom_image="res://Farm RPG/cursor.png"
+mouse_cursor/custom_image="uid://5ch6pxjxihpd"
 
 [editor_plugins]
 

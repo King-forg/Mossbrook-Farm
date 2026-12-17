@@ -1,0 +1,264 @@
+[gd_scene format=3 uid="uid://cr42j7sl13r2c"]
+
+[ext_resource type="Script" uid="uid://jom5tncqjx54" path="res://notification.gd" id="1_ir72c"]
+[ext_resource type="Texture2D" uid="uid://jfjhpmw23ioq" path="res://Farm RPG/UI/dialogue box.png" id="1_vmnuw"]
+[ext_resource type="FontFile" uid="uid://bc8jvptmnefro" path="res://assets/PixelatedEleganceRegular-ovawB.ttf" id="2_xbg7w"]
+
+[sub_resource type="Animation" id="Animation_xbg7w"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Box:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(625, -45)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Box/M:size:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Box/M:custom_minimum_size")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Text:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(490, 70)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Text:self_modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ir72c"]
+resource_name = "gemfound"
+length = 6.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Box:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 4.5, 5.5, 6.5),
+"transitions": PackedFloat32Array(0.40612632, 0.25000003, 0.25, 0.25, 0.25, 0.25),
+"update": 0,
+"values": [Vector2(625, -45), Vector2(625, 57.165), Vector2(475, 57.165), Vector2(475, 57.165), Vector2(625, 57.165), Vector2(625, -45)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Box/M:size:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1, 2, 4.5, 5.5),
+"transitions": PackedFloat32Array(0.25, 0.25, 0.25, 0.25),
+"update": 1,
+"values": [0.0, 300.0, 300.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Box/M:custom_minimum_size")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1, 2, 4.5, 5.5),
+"transitions": PackedFloat32Array(0.25, 0.25, 0.25, 0.25),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(300, 0), Vector2(300, 0), Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Text:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.9666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(490, -20), Vector2(490, 70)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Text:self_modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(2, 2.5333333, 4, 4.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_b4gub"]
+_data = {
+&"RESET": SubResource("Animation_xbg7w"),
+&"gemfound": SubResource("Animation_ir72c")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_nqi14"]
+font = ExtResource("2_xbg7w")
+font_size = 14
+font_color = Color(0.10980392, 0.039215688, 0.09411765, 1)
+
+[node name="notification" type="Control" unique_id=1113151684]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ir72c")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1079294858]
+libraries/ = SubResource("AnimationLibrary_b4gub")
+
+[node name="Box" type="HBoxContainer" parent="." unique_id=1095300139]
+custom_maximum_size = Vector2(400, 10000)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -15.0
+offset_top = -45.0
+offset_right = 315.00085
+grow_horizontal = 2
+theme_override_constants/separation = -1
+
+[node name="L" type="VBoxContainer" parent="Box" unique_id=1573373680]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="L" type="NinePatchRect" parent="Box/L" unique_id=1843955614]
+custom_minimum_size = Vector2(15, 20)
+custom_maximum_size = Vector2(15, 20)
+layout_mode = 2
+texture = ExtResource("1_vmnuw")
+region_rect = Rect2(0, 48, 3, 4)
+
+[node name="L2" type="NinePatchRect" parent="Box/L" unique_id=315115671]
+custom_minimum_size = Vector2(15, 5)
+custom_maximum_size = Vector2(15, 5)
+layout_mode = 2
+texture = ExtResource("1_vmnuw")
+region_rect = Rect2(0, 55, 3, 4)
+
+[node name="L3" type="NinePatchRect" parent="Box/L" unique_id=1231475190]
+custom_minimum_size = Vector2(15, 20)
+custom_maximum_size = Vector2(15, 20)
+layout_mode = 2
+texture = ExtResource("1_vmnuw")
+region_rect = Rect2(0, 92, 3, 4)
+
+[node name="M" type="VBoxContainer" parent="Box" unique_id=1299236410]
+custom_maximum_size = Vector2(1000, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="M" type="NinePatchRect" parent="Box/M" unique_id=1211708005]
+custom_minimum_size = Vector2(0, 20)
+custom_maximum_size = Vector2(400, 20)
+layout_mode = 2
+texture = ExtResource("1_vmnuw")
+region_rect = Rect2(7, 48, 3, 4)
+
+[node name="M2" type="NinePatchRect" parent="Box/M" unique_id=1411073321]
+custom_minimum_size = Vector2(0, 5)
+custom_maximum_size = Vector2(400, 5)
+layout_mode = 2
+texture = ExtResource("1_vmnuw")
+region_rect = Rect2(7, 55, 3, 4)
+
+[node name="M3" type="NinePatchRect" parent="Box/M" unique_id=438512372]
+custom_minimum_size = Vector2(0, 20)
+custom_maximum_size = Vector2(400, 20)
+layout_mode = 2
+texture = ExtResource("1_vmnuw")
+region_rect = Rect2(7, 92, 3, 4)
+
+[node name="R" type="VBoxContainer" parent="Box" unique_id=985519154]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="R" type="NinePatchRect" parent="Box/R" unique_id=379699434]
+custom_minimum_size = Vector2(15, 20)
+custom_maximum_size = Vector2(15, 20)
+layout_mode = 2
+texture = ExtResource("1_vmnuw")
+region_rect = Rect2(45, 48, 3, 4)
+
+[node name="R2" type="NinePatchRect" parent="Box/R" unique_id=1392019946]
+custom_minimum_size = Vector2(15, 5)
+custom_maximum_size = Vector2(15, 5)
+layout_mode = 2
+texture = ExtResource("1_vmnuw")
+region_rect = Rect2(45, 55, 3, 4)
+
+[node name="R3" type="NinePatchRect" parent="Box/R" unique_id=179488023]
+custom_minimum_size = Vector2(15, 20)
+custom_maximum_size = Vector2(15, 20)
+layout_mode = 2
+texture = ExtResource("1_vmnuw")
+region_rect = Rect2(45, 92, 3, 4)
+
+[node name="Text" type="Label" parent="." unique_id=1175118943]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -290.0
+offset_right = 150.0
+offset_bottom = -266.99988
+grow_horizontal = 2
+grow_vertical = 2
+text = "Placeholder text that is super long for no reason to be cut off"
+label_settings = SubResource("LabelSettings_nqi14")
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 1
