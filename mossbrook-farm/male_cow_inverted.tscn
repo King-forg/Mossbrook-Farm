@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://b0ui17p43hef5"]
 
-[ext_resource type="Script" uid="uid://ba2mweig0shl8" path="res://entity/timer.gd" id="1_m4410"]
+[ext_resource type="Script" uid="uid://cae4158stl036" path="res://mootiemr.gd" id="1_ymuta"]
 [ext_resource type="Texture2D" uid="uid://bspaa7vkepiyq" path="res://assets/textures/Farm Animals/Male Cow Brown.png" id="2_ymuta"]
 [ext_resource type="Script" uid="uid://c2lqir8ppbtky" path="res://entity/character_animation.gd" id="3_ucdb2"]
+[ext_resource type="AudioStream" uid="uid://bcy4psclsfvl1" path="res://assets/music/oom.mp3" id="4_ucdb2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7q7r7"]
 atlas = ExtResource("2_ymuta")
@@ -109,10 +110,15 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6yto4"]
 size = Vector2(14, 7)
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_1rd4m"]
+random_pitch = 1.4142135
+streams_count = 1
+stream_0/stream = ExtResource("4_ucdb2")
+
 [node name="male-cow-inverted" type="CharacterBody2D" unique_id=130796086]
 collision_layer = 513
 collision_mask = 513
-script = ExtResource("1_m4410")
+script = ExtResource("1_ymuta")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1272336051]
 position = Vector2(-0.5, -5)
@@ -128,5 +134,14 @@ shape = SubResource("RectangleShape2D_6yto4")
 [node name="Timer" type="Timer" parent="." unique_id=2100131510]
 wait_time = 2.0
 autostart = true
+
+[node name="oom" type="AudioStreamPlayer2D" parent="." unique_id=61999015]
+stream = SubResource("AudioStreamRandomizer_1rd4m")
+max_distance = 400.0
+max_polyphony = 32
+bus = &"SFX"
+
+[node name="toomer" type="Timer" parent="." unique_id=759211170]
+one_shot = true
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

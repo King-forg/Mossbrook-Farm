@@ -62,4 +62,18 @@ Desktop.ini
 .idea/
 *.sublime-project
 *.sublime-workspace
+ 
+# Signing keys and secrets
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+.env
 
+# Build outputs
+*.apk
+*.aab
+*.idsig
+/android/
+local.properties

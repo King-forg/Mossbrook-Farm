@@ -17,3 +17,6 @@ func runqueue() -> void:
 		$AnimationPlayer.play("gemfound")
 		await $AnimationPlayer.animation_finished
 	busy = false
+
+func suspense():
+	$AnimationPlayer.play("suspense")
