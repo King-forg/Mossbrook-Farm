@@ -1,9 +1,9 @@
 extends Control
 
-## dialogue box that reads a .txt script
+## Dialogue box that reads dialogue lines from a dialogue resource.
 
 ## Usage:
-##   $DialogueBox.loadfile("res://dialogue.txt")
+##   $DialogueBox.loadfile(preload("res://Coded/Dialogue/dialoguesample.tres"))
 ##   $DialogueBox.play("Random_Greetings")
 ##   await $DialogueBox.dialogue_ended
 
@@ -63,19 +63,17 @@ func _ready() -> void:
 		selection_control.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sel.hide()
 	
-# loading the txt after this
-
-func loadfile(path: String) -> bool:
+func loadfile(dialogue: Resource) -> bool:
 	groups.clear()
 	declared.clear()
-	var file := FileAccess.open(path, FileAccess.READ)
-	if file == null:
-		push_error("couldnt open dialogue file")
+	if dialogue == null:
+		push_error("Dialogue resource is missing.")
 		return false
+	var dialogue_lines: PackedStringArray = dialogue.get("lines")
 	var group := ""
 	var entry = null
-	while not file.eof_reached():
-		var line := file.get_line().strip_edges()
+	for raw_line: String in dialogue_lines:
+		var line: String = raw_line.strip_edges()
 		if line.is_empty():
 			continue
 		if line.begins_with("###"):
