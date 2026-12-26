@@ -137,7 +137,7 @@ autostart = true
 
 [node name="oom" type="AudioStreamPlayer2D" parent="." unique_id=61999015]
 stream = SubResource("AudioStreamRandomizer_1rd4m")
-max_distance = 400.0
+max_distance = 150.0
 max_polyphony = 32
 bus = &"SFX"
 

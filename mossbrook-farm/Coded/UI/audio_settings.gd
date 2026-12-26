@@ -9,6 +9,7 @@ extends Control
 }
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 	for busname in sliders:
 		var busindex := AudioServer.get_bus_index(busname)
 		if busindex == -1:

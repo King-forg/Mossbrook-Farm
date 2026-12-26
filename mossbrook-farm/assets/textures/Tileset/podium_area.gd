@@ -21,7 +21,9 @@ func suspension() -> void:
 
 	%notification.suspense()
 	$Suspense.play()
-	await get_tree().create_timer(7.0).timeout
+	await get_tree().create_timer(2.0).timeout
+	$AnimationPlayer.play("Passage")
+	await get_tree().create_timer(5.0).timeout
 
 	create_tween().tween_method(set_music_db, -80.0, 0.0, 1.0)
 

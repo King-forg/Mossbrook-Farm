@@ -4,7 +4,9 @@
 [ext_resource type="Script" uid="uid://rfr5fsu8eto5" path="res://Coded/House/house-editer.gd" id="1_vdegb"]
 [ext_resource type="PackedScene" uid="uid://cy3cxb3thqe6j" path="res://assets/textures/Tileset/MainMap.tscn" id="3_4n5vi"]
 [ext_resource type="FontFile" uid="uid://bc8jvptmnefro" path="res://assets/PixelatedEleganceRegular-ovawB.ttf" id="4_awbb4"]
+[ext_resource type="Texture2D" uid="uid://n8f8aqrk1s3x" path="res://Farm RPG/UI/Extras.png" id="5_oe7k6"]
 [ext_resource type="Texture2D" uid="uid://bao8eq00usgjk" path="res://Farm RPG/Objects/Exterior/Houses/Tiny House.png" id="5_rim8a"]
+[ext_resource type="Script" uid="uid://dom6wbeih1h0r" path="res://Coded/House/bighouse.gd" id="6_gqk6p"]
 [ext_resource type="Script" uid="uid://c75ajgmyr3itl" path="res://Coded/House/change_walls.gd" id="6_rim8a"]
 [ext_resource type="Texture2D" uid="uid://bja0fxyq2q5c5" path="res://Farm RPG/UI/button.png" id="7_xksjk"]
 [ext_resource type="Script" uid="uid://74noxnxednry" path="res://Coded/UI/mobile_controls_view.gd" id="8_f2swp"]
@@ -19,6 +21,15 @@ corner_radius_top_left = 30
 corner_radius_top_right = 30
 corner_radius_bottom_right = 30
 corner_radius_bottom_left = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_nqi14"]
+font = ExtResource("4_awbb4")
+font_size = 24
+font_color = Color(0.10980392, 0.039215688, 0.09411765, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nqi14"]
+atlas = ExtResource("5_oe7k6")
+region = Rect2(83, 19, 26, 12)
 
 [sub_resource type="Theme" id="Theme_rim8a"]
 default_font = ExtResource("4_awbb4")
@@ -861,17 +872,19 @@ size_flags_horizontal = 0
 
 [node name="Panel" type="Panel" parent="Centre/Center2/Center3/Left" unique_id=90756604]
 clip_children = 2
-custom_minimum_size = Vector2(240.8, 360)
-custom_maximum_size = Vector2(240.8, 360)
+custom_minimum_size = Vector2(240.8, 321)
+custom_maximum_size = Vector2(240.8, 321)
 clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 4
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 10.46)
 theme_override_styles/panel = SubResource("StyleBoxFlat_nqi14")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="Centre/Center2/Center3/Left/Panel" unique_id=993639966]
-custom_minimum_size = Vector2(240.8, 360)
-custom_maximum_size = Vector2(240.8, 360)
+custom_minimum_size = Vector2(240.8, 321)
+custom_maximum_size = Vector2(240.8, 321)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -890,10 +903,39 @@ handle_input_locally = false
 snap_2d_transforms_to_pixel = true
 snap_2d_vertices_to_pixel = true
 canvas_item_default_texture_filter = 0
-size = Vector2i(241, 360)
+size = Vector2i(241, 321)
 render_target_update_mode = 4
 
 [node name="World2" parent="Centre/Center2/Center3/Left/Panel/SubViewportContainer/SubViewport" unique_id=647275304 instance=ExtResource("3_4n5vi")]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Centre/Center2/Center3/Left" unique_id=1692628665]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+
+[node name="Label" type="Label" parent="Centre/Center2/Center3/Left/HBoxContainer" unique_id=767449068]
+layout_mode = 2
+text = "Large House"
+label_settings = SubResource("LabelSettings_nqi14")
+
+[node name="Off" type="NinePatchRect" parent="Centre/Center2/Center3/Left/HBoxContainer" unique_id=2060032052]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 24)
+layout_mode = 2
+texture = ExtResource("5_oe7k6")
+region_rect = Rect2(83, 3, 26, 12)
+
+[node name="Button" type="Button" parent="Centre/Center2/Center3/Left/HBoxContainer" unique_id=274121599]
+custom_minimum_size = Vector2(60, 60)
+custom_maximum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+icon = SubResource("AtlasTexture_nqi14")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("6_gqk6p")
 
 [node name="Right" type="MarginContainer" parent="Centre/Center2/Center3" unique_id=1310874598]
 custom_minimum_size = Vector2(316.8, 390.4)
@@ -908,14 +950,15 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Centre/Center2/Center3/Right/MarginContainer" unique_id=1470303458]
+[node name="Pages" type="HBoxContainer" parent="Centre/Center2/Center3/Right/MarginContainer" unique_id=1470303458]
+unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Left" type="VBoxContainer" parent="Centre/Center2/Center3/Right/MarginContainer/HBoxContainer" unique_id=712286817]
+[node name="Left" type="VBoxContainer" parent="Centre/Center2/Center3/Right/MarginContainer/Pages" unique_id=712286817]
 layout_mode = 2
 theme = SubResource("Theme_rim8a")
 
-[node name="Label" type="Label" parent="Centre/Center2/Center3/Right/MarginContainer/HBoxContainer/Left" unique_id=1848802850]
+[node name="Label" type="Label" parent="Centre/Center2/Center3/Right/MarginContainer/Pages/Left" unique_id=1848802850]
 texture_filter = 1
 layout_mode = 2
 theme_override_fonts/font = SubResource("FontFile_8wjrf")
@@ -925,7 +968,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 text_direction = 1
 
-[node name="OptionButton" type="OptionButton" parent="Centre/Center2/Center3/Right/MarginContainer/HBoxContainer/Left" unique_id=1800183720]
+[node name="OptionButton" type="OptionButton" parent="Centre/Center2/Center3/Right/MarginContainer/Pages/Left" unique_id=1800183720]
 layout_mode = 2
 selected = 0
 item_count = 24
@@ -1003,7 +1046,7 @@ popup/item_23/icon = SubResource("AtlasTexture_3r314")
 popup/item_23/id = 23
 script = ExtResource("6_rim8a")
 
-[node name="Label2" type="Label" parent="Centre/Center2/Center3/Right/MarginContainer/HBoxContainer/Left" unique_id=1291721457]
+[node name="Label2" type="Label" parent="Centre/Center2/Center3/Right/MarginContainer/Pages/Left" unique_id=1291721457]
 texture_filter = 1
 layout_mode = 2
 theme_override_fonts/font = SubResource("FontFile_8wjrf")
@@ -1013,12 +1056,12 @@ horizontal_alignment = 1
 vertical_alignment = 1
 text_direction = 1
 
-[node name="OptionButton2" type="OptionButton" parent="Centre/Center2/Center3/Right/MarginContainer/HBoxContainer/Left" unique_id=1041314013]
+[node name="OptionButton2" type="OptionButton" parent="Centre/Center2/Center3/Right/MarginContainer/Pages/Left" unique_id=1041314013]
 layout_mode = 2
 item_count = 1
 popup/item_0/id = 0
 
-[node name="Label3" type="Label" parent="Centre/Center2/Center3/Right/MarginContainer/HBoxContainer/Left" unique_id=833825174]
+[node name="Label3" type="Label" parent="Centre/Center2/Center3/Right/MarginContainer/Pages/Left" unique_id=833825174]
 texture_filter = 1
 layout_mode = 2
 theme_override_fonts/font = SubResource("FontFile_8wjrf")
@@ -1028,12 +1071,12 @@ horizontal_alignment = 1
 vertical_alignment = 1
 text_direction = 1
 
-[node name="OptionButton3" type="OptionButton" parent="Centre/Center2/Center3/Right/MarginContainer/HBoxContainer/Left" unique_id=1014680272]
+[node name="OptionButton3" type="OptionButton" parent="Centre/Center2/Center3/Right/MarginContainer/Pages/Left" unique_id=1014680272]
 layout_mode = 2
 item_count = 1
 popup/item_0/id = 0
 
-[node name="Label4" type="Label" parent="Centre/Center2/Center3/Right/MarginContainer/HBoxContainer/Left" unique_id=2073945914]
+[node name="Label4" type="Label" parent="Centre/Center2/Center3/Right/MarginContainer/Pages/Left" unique_id=2073945914]
 texture_filter = 1
 layout_mode = 2
 theme_override_fonts/font = SubResource("FontFile_8wjrf")
@@ -1043,12 +1086,12 @@ horizontal_alignment = 1
 vertical_alignment = 1
 text_direction = 1
 
-[node name="OptionButton4" type="OptionButton" parent="Centre/Center2/Center3/Right/MarginContainer/HBoxContainer/Left" unique_id=1803953531]
+[node name="OptionButton4" type="OptionButton" parent="Centre/Center2/Center3/Right/MarginContainer/Pages/Left" unique_id=1803953531]
 layout_mode = 2
 item_count = 1
 popup/item_0/id = 0
 
-[node name="Label6" type="Label" parent="Centre/Center2/Center3/Right/MarginContainer/HBoxContainer/Left" unique_id=817637063]
+[node name="Label6" type="Label" parent="Centre/Center2/Center3/Right/MarginContainer/Pages/Left" unique_id=817637063]
 texture_filter = 1
 layout_mode = 2
 theme_override_fonts/font = SubResource("FontFile_8wjrf")
@@ -1058,7 +1101,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 text_direction = 1
 
-[node name="OptionButton6" type="OptionButton" parent="Centre/Center2/Center3/Right/MarginContainer/HBoxContainer/Left" unique_id=1492806853]
+[node name="OptionButton6" type="OptionButton" parent="Centre/Center2/Center3/Right/MarginContainer/Pages/Left" unique_id=1492806853]
 layout_mode = 2
 item_count = 3
 popup/item_0/text = "Off"
@@ -1068,10 +1111,10 @@ popup/item_1/id = 1
 popup/item_2/text = "Chimney 2"
 popup/item_2/id = 2
 
-[node name="Right" type="VBoxContainer" parent="Centre/Center2/Center3/Right/MarginContainer/HBoxContainer" unique_id=219556233]
+[node name="Right" type="VBoxContainer" parent="Centre/Center2/Center3/Right/MarginContainer/Pages" unique_id=219556233]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Centre/Center2/Center3/Right/MarginContainer/HBoxContainer/Right" unique_id=2007339156]
+[node name="Label" type="Label" parent="Centre/Center2/Center3/Right/MarginContainer/Pages/Right" unique_id=2007339156]
 texture_filter = 1
 layout_mode = 2
 theme_override_fonts/font = SubResource("FontFile_8wjrf")
@@ -1081,12 +1124,12 @@ horizontal_alignment = 1
 vertical_alignment = 1
 text_direction = 1
 
-[node name="OptionButton" type="OptionButton" parent="Centre/Center2/Center3/Right/MarginContainer/HBoxContainer/Right" unique_id=878817661]
+[node name="OptionButton" type="OptionButton" parent="Centre/Center2/Center3/Right/MarginContainer/Pages/Right" unique_id=878817661]
 layout_mode = 2
 item_count = 1
 popup/item_0/id = 0
 
-[node name="Label2" type="Label" parent="Centre/Center2/Center3/Right/MarginContainer/HBoxContainer/Right" unique_id=519253212]
+[node name="Label2" type="Label" parent="Centre/Center2/Center3/Right/MarginContainer/Pages/Right" unique_id=519253212]
 texture_filter = 1
 layout_mode = 2
 theme_override_fonts/font = SubResource("FontFile_8wjrf")
@@ -1096,12 +1139,12 @@ horizontal_alignment = 1
 vertical_alignment = 1
 text_direction = 1
 
-[node name="OptionButton2" type="OptionButton" parent="Centre/Center2/Center3/Right/MarginContainer/HBoxContainer/Right" unique_id=491925264]
+[node name="OptionButton2" type="OptionButton" parent="Centre/Center2/Center3/Right/MarginContainer/Pages/Right" unique_id=491925264]
 layout_mode = 2
 item_count = 1
 popup/item_0/id = 0
 
-[node name="Label3" type="Label" parent="Centre/Center2/Center3/Right/MarginContainer/HBoxContainer/Right" unique_id=1007711188]
+[node name="Label3" type="Label" parent="Centre/Center2/Center3/Right/MarginContainer/Pages/Right" unique_id=1007711188]
 texture_filter = 1
 layout_mode = 2
 theme_override_fonts/font = SubResource("FontFile_8wjrf")
@@ -1111,12 +1154,12 @@ horizontal_alignment = 1
 vertical_alignment = 1
 text_direction = 1
 
-[node name="OptionButton3" type="OptionButton" parent="Centre/Center2/Center3/Right/MarginContainer/HBoxContainer/Right" unique_id=925970736]
+[node name="OptionButton3" type="OptionButton" parent="Centre/Center2/Center3/Right/MarginContainer/Pages/Right" unique_id=925970736]
 layout_mode = 2
 item_count = 1
 popup/item_0/id = 0
 
-[node name="Label4" type="Label" parent="Centre/Center2/Center3/Right/MarginContainer/HBoxContainer/Right" unique_id=817637042]
+[node name="Label4" type="Label" parent="Centre/Center2/Center3/Right/MarginContainer/Pages/Right" unique_id=817637042]
 texture_filter = 1
 layout_mode = 2
 theme_override_fonts/font = SubResource("FontFile_8wjrf")
@@ -1126,12 +1169,12 @@ horizontal_alignment = 1
 vertical_alignment = 1
 text_direction = 1
 
-[node name="OptionButton4" type="OptionButton" parent="Centre/Center2/Center3/Right/MarginContainer/HBoxContainer/Right" unique_id=1492806851]
+[node name="OptionButton4" type="OptionButton" parent="Centre/Center2/Center3/Right/MarginContainer/Pages/Right" unique_id=1492806851]
 layout_mode = 2
 item_count = 1
 popup/item_0/id = 0
 
-[node name="Label5" type="Label" parent="Centre/Center2/Center3/Right/MarginContainer/HBoxContainer/Right" unique_id=817637053]
+[node name="Label5" type="Label" parent="Centre/Center2/Center3/Right/MarginContainer/Pages/Right" unique_id=817637053]
 texture_filter = 1
 layout_mode = 2
 theme_override_fonts/font = SubResource("FontFile_8wjrf")
@@ -1141,13 +1184,26 @@ horizontal_alignment = 1
 vertical_alignment = 1
 text_direction = 1
 
-[node name="OptionButton5" type="OptionButton" parent="Centre/Center2/Center3/Right/MarginContainer/HBoxContainer/Right" unique_id=1492806852]
+[node name="OptionButton5" type="OptionButton" parent="Centre/Center2/Center3/Right/MarginContainer/Pages/Right" unique_id=1492806852]
 layout_mode = 2
 item_count = 2
 popup/item_0/text = "Stairs 1"
 popup/item_0/id = 0
 popup/item_1/text = "Stairs 2"
 popup/item_1/id = 1
+
+[node name="Label6" type="Label" parent="Centre/Center2/Center3/Right/MarginContainer/Pages/Right" unique_id=989863703]
+texture_filter = 1
+layout_mode = 2
+theme_override_fonts/font = SubResource("FontFile_8wjrf")
+text = "Stairs"
+label_settings = SubResource("LabelSettings_3om3c")
+horizontal_alignment = 1
+vertical_alignment = 1
+text_direction = 1
+
+[node name="OptionButton6" type="OptionButton" parent="Centre/Center2/Center3/Right/MarginContainer/Pages/Right" unique_id=1565611932]
+layout_mode = 2
 
 [node name="TouchScreenButton" type="TouchScreenButton" parent="." unique_id=155196714]
 position = Vector2(1014, 77)
@@ -1156,4 +1212,5 @@ texture_normal = SubResource("AtlasTexture_3om3c")
 action = "close_menu"
 script = ExtResource("8_f2swp")
 
-[connection signal="item_selected" from="Centre/Center2/Center3/Right/MarginContainer/HBoxContainer/Left/OptionButton" to="Centre/Center2/Center3/Right/MarginContainer/HBoxContainer/Left/OptionButton" method="_on_item_selected"]
+[connection signal="pressed" from="Centre/Center2/Center3/Left/HBoxContainer/Button" to="Centre/Center2/Center3/Left/HBoxContainer/Button" method="_on_pressed"]
+[connection signal="item_selected" from="Centre/Center2/Center3/Right/MarginContainer/Pages/Left/OptionButton" to="Centre/Center2/Center3/Right/MarginContainer/Pages/Left/OptionButton" method="_on_item_selected"]

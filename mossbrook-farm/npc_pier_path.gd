@@ -1,7 +1,5 @@
 extends CharacterBody2D
 
-const DIALOGUE_DATA = preload("res://Coded/Dialogue/dialoguesample.tres")
- 
 enum State { Idle, Wander, Talking }
  
 @export var walkspeed : float = 20.0
@@ -38,7 +36,7 @@ func _process(delta: float) -> void:
 			if talk == null:
 				push_error("Could not find CanvasLayer/Talking/DialogueBox")
 				return
-			if not talk.call("loadfile", DIALOGUE_DATA):
+			if not talk.call("loadfile", "res://Coded/Dialogue/dialoguesample.txt"):
 				return
 			var npc_id: String
 			match self.name:

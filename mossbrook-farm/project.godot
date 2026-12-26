@@ -28,6 +28,8 @@ Globals="*uid://civmsotnf8aja"
 GameState="*res://GameState.gd"
 AudioManager="*uid://dg2e0ht28072i"
 Gemglobal="*uid://dqfj6pn2qaq66"
+TouchDiag="*uid://iohqwx17575i"
+Hotbars="*uid://dcx3lbuqtjscs"
 
 [debug]
 
@@ -146,6 +148,22 @@ jump={
 ]
 }
 buttonclick={
+"deadzone": 0.2,
+"events": []
+}
+move_ur={
+"deadzone": 0.2,
+"events": []
+}
+move_ul={
+"deadzone": 0.2,
+"events": []
+}
+move_bl={
+"deadzone": 0.2,
+"events": []
+}
+move_br={
 "deadzone": 0.2,
 "events": []
 }

@@ -30,7 +30,6 @@ font_size = 7
 font_color = Color(0.10980392, 0.039215688, 0.09411765, 1)
 
 [node name="UI" type="Control" unique_id=2101708682]
-process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
