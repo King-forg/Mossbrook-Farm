@@ -40,13 +40,13 @@ Includes:
  - Collisions on new map
  - SFX for footsteps
  - footsteps change speed based on speed of player
- - NEW - Main menu screen
- - NEW - Scrolling landscape in main menu
- - NEW - Hotbar
- - NEW - Items in hotbar
- - NEW - Animations for items
- - NEW - MANY bugs have been fixed
- - NEW - Executable repo has changed https://github.com/King-forg/Mossbrook-Farm-Executable
+- Main menu screen
+- Scrolling landscape in main menu
+- Hotbar
+- Items in hotbar
+- Animations for items
+- MANY bugs have been fixed
+- Executable repo has changed https://github.com/King-forg/Mossbrook-Farm-Executable
 
 
 I basically made this because I wanted to be able to made a large scale project. For example, a game.
