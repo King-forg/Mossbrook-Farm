@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://bsofn0u38cbgj"]
+
+[ext_resource type="Texture2D" uid="uid://n8f8aqrk1s3x" path="res://Farm RPG/UI/Extras.png" id="1_7iril"]
+
+[resource]
+atlas = ExtResource("1_7iril")
+region = Rect2(147, 19, 26, 12)

@@ -29,7 +29,7 @@ GameState="*res://GameState.gd"
 AudioManager="*uid://dg2e0ht28072i"
 Gemglobal="*uid://dqfj6pn2qaq66"
 TouchDiag="*uid://iohqwx17575i"
-Hotbars="*uid://dcx3lbuqtjscs"
+Hotbars="*uid://bw6a8xdx7vyl"
 
 [debug]
 

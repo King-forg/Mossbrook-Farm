@@ -15,8 +15,7 @@ const HOUSE_RANGES := {
 
 func _ready() -> void:
 	GameState.house_config_changed.connect(load_house_config)
-	if GameState.has_house_config:
-		load_and_apply(GameState.house_config)
+	load_and_apply(GameState.house_config)
 
 func load_house_config() -> void:
 	if GameState.has_house_config:
@@ -24,6 +23,11 @@ func load_house_config() -> void:
 
 func load_and_apply(data: Dictionary) -> void:
 	if data is Dictionary:
+		var isbig : bool = data.get("big_house", false)
+		visible = not isbig
+		var big_house := get_node_or_null(".../Big House") as CanvasItem
+		if big_house != null:
+			big_house.visible = isbig
 		var shadow := get_node_or_null("../Shadow") as CanvasItem
 		if shadow != null:
 			shadow.visible = true

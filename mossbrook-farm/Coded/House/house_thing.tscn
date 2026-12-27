@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://rfr5fsu8eto5" path="res://Coded/House/house-editer.gd" id="1_vdegb"]
 [ext_resource type="PackedScene" uid="uid://cy3cxb3thqe6j" path="res://assets/textures/Tileset/MainMap.tscn" id="3_4n5vi"]
 [ext_resource type="FontFile" uid="uid://bc8jvptmnefro" path="res://assets/PixelatedEleganceRegular-ovawB.ttf" id="4_awbb4"]
+[ext_resource type="Texture2D" uid="uid://c747woa4dosx8" path="res://Coded/Switchstates/Off.tres" id="5_gqk6p"]
 [ext_resource type="Texture2D" uid="uid://n8f8aqrk1s3x" path="res://Farm RPG/UI/Extras.png" id="5_oe7k6"]
 [ext_resource type="Texture2D" uid="uid://bao8eq00usgjk" path="res://Farm RPG/Objects/Exterior/Houses/Tiny House.png" id="5_rim8a"]
 [ext_resource type="Script" uid="uid://dom6wbeih1h0r" path="res://Coded/House/bighouse.gd" id="6_gqk6p"]
@@ -26,10 +27,6 @@ corner_radius_bottom_left = 30
 font = ExtResource("4_awbb4")
 font_size = 24
 font_color = Color(0.10980392, 0.039215688, 0.09411765, 1)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_nqi14"]
-atlas = ExtResource("5_oe7k6")
-region = Rect2(83, 19, 26, 12)
 
 [sub_resource type="Theme" id="Theme_rim8a"]
 default_font = ExtResource("4_awbb4")
@@ -907,6 +904,7 @@ size = Vector2i(241, 321)
 render_target_update_mode = 4
 
 [node name="World2" parent="Centre/Center2/Center3/Left/Panel/SubViewportContainer/SubViewport" unique_id=647275304 instance=ExtResource("3_4n5vi")]
+unique_name_in_owner = true
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Centre/Center2/Center3/Left" unique_id=1692628665]
 layout_mode = 2
@@ -918,24 +916,41 @@ layout_mode = 2
 text = "Large House"
 label_settings = SubResource("LabelSettings_nqi14")
 
-[node name="Off" type="NinePatchRect" parent="Centre/Center2/Center3/Left/HBoxContainer" unique_id=2060032052]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(52, 24)
-layout_mode = 2
-texture = ExtResource("5_oe7k6")
-region_rect = Rect2(83, 3, 26, 12)
-
 [node name="Button" type="Button" parent="Centre/Center2/Center3/Left/HBoxContainer" unique_id=274121599]
 custom_minimum_size = Vector2(60, 60)
 custom_maximum_size = Vector2(60, 60)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
-icon = SubResource("AtlasTexture_nqi14")
+icon = ExtResource("5_gqk6p")
 flat = true
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("6_gqk6p")
+
+[node name="On" type="NinePatchRect" parent="Centre/Center2/Center3/Left/HBoxContainer/Button" unique_id=248725688]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+propagate_maximum_size = true
+layout_mode = 0
+offset_left = -4.200012
+offset_top = 14.399994
+offset_right = 27.799988
+offset_bottom = 46.399994
+texture = ExtResource("5_oe7k6")
+region_rect = Rect2(50, 98, 12, 12)
+
+[node name="Off" type="NinePatchRect" parent="Centre/Center2/Center3/Left/HBoxContainer/Button" unique_id=82219792]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+propagate_maximum_size = true
+layout_mode = 0
+offset_left = 31.799988
+offset_top = 14.399994
+offset_right = 63.799988
+offset_bottom = 46.399994
+texture = ExtResource("5_oe7k6")
+region_rect = Rect2(50, 98, 12, 12)
 
 [node name="Right" type="MarginContainer" parent="Centre/Center2/Center3" unique_id=1310874598]
 custom_minimum_size = Vector2(316.8, 390.4)

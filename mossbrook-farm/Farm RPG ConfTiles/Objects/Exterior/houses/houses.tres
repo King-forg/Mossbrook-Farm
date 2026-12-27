@@ -371,10 +371,10 @@ texture = ExtResource("6_up774")
 texture = ExtResource("7_vug6k")
 1:0/size_in_atlas = Vector2i(11, 13)
 1:0/0 = 0
-13:0/size_in_atlas = Vector2i(11, 13)
-13:0/0 = 0
+1:0/0/y_sort_origin = 25
 24:1/size_in_atlas = Vector2i(9, 10)
 24:1/0 = 0
+24:1/0/y_sort_origin = 25
 33:5/size_in_atlas = Vector2i(2, 3)
 33:5/0 = 0
 36:4/size_in_atlas = Vector2i(2, 6)
@@ -383,6 +383,10 @@ texture = ExtResource("7_vug6k")
 33:0/0 = 0
 36:0/size_in_atlas = Vector2i(1, 3)
 36:0/0 = 0
+13:7/size_in_atlas = Vector2i(11, 6)
+13:7/0 = 0
+13:0/size_in_atlas = Vector2i(11, 7)
+13:0/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ffych"]
 texture = ExtResource("6_swtv4")
