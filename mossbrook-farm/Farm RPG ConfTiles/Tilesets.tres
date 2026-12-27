@@ -33,6 +33,7 @@
 [ext_resource type="Texture2D" uid="uid://d4ar6wv20xxwr" path="res://Farm RPG/Tileset/Tileset House.png" id="31_7f46p"]
 [ext_resource type="Texture2D" uid="uid://oheph1lho6un" path="res://Farm RPG/Tileset/Tileset Temple.png" id="32_tmtel"]
 [ext_resource type="Texture2D" uid="uid://bsapvqvmfd1vi" path="res://Farm RPG/Tileset/Tilled Soil and wet soil.png" id="33_25jr7"]
+[ext_resource type="Texture2D" uid="uid://drkopdojphv3o" path="res://Farm RPG/Tileset/Grass2.png" id="34_48rgy"]
 [ext_resource type="Texture2D" uid="uid://bsug6cmylje1l" path="res://Farm RPG/Tileset/Water Ground animations tiles.png" id="34_u72y0"]
 [ext_resource type="Texture2D" uid="uid://brej13q7w7wpk" path="res://Farm RPG/Tileset/Beach animations tiles.png" id="35_6278f"]
 [ext_resource type="Texture2D" uid="uid://brvcdaknl0fyx" path="res://Farm RPG/Tileset/Water tile.png" id="36_dtjv4"]
@@ -10957,7 +10958,10 @@ texture = ExtResource("27_rft0y")
 18:2/0 = 0
 19:2/0 = 0
 20:2/0 = 0
+21:2/next_alternative_id = 3
 21:2/0 = 0
+21:2/1 = 1
+21:2/2 = 2
 22:2/0 = 0
 23:2/0 = 0
 24:2/0 = 0
@@ -14787,6 +14791,11 @@ texture = ExtResource("33_25jr7")
 22:7/0 = 0
 23:7/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dk80r"]
+texture = ExtResource("34_48rgy")
+0:0/size_in_atlas = Vector2i(7, 7)
+0:0/0 = 0
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iah5w"]
 texture = ExtResource("35_6278f")
 12:0/0 = 0
@@ -18186,3 +18195,4 @@ sources/37 = SubResource("TileSetAtlasSource_2daxm")
 sources/38 = SubResource("TileSetAtlasSource_56v30")
 sources/40 = SubResource("TileSetAtlasSource_uo5qg")
 sources/41 = SubResource("TileSetAtlasSource_6w3fn")
+sources/39 = SubResource("TileSetAtlasSource_dk80r")
